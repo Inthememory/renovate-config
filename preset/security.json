@@ -16,6 +16,11 @@
       "minimumReleaseAge": "7 days"
     },
     {
+      "description": "Skip minimumReleaseAge for digest updates. A digest update (for example a pinned GitHub Action or Docker image) has no release timestamp, so with the default timestamp-required behaviour renovate/stability-days stays pending and automerge never finishes. Version bumps keep the two-day and seven-day gates.",
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "minimumReleaseAge": null
+    },
+    {
       "matchPackageNames": ["/^@inthememory\\//", "/^@vusion\\//"],
       "minimumReleaseAge": null
     }
