@@ -205,8 +205,8 @@ importers:
         specifier: 1.33.5
         version: 1.33.5(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))
       '@inthememory/eslint-config':
-        specifier: 1.24.3
-        version: 1.24.3(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.1)(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)
+        specifier: 1.25.0
+        version: 1.25.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.1)(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)
       '@inthememory/lefthook-config':
         specifier: 1.14.3
         version: 1.14.3(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(lefthook@2.2.4)(prettier@3.10.1)
@@ -699,8 +699,8 @@ packages:
     peerDependencies:
       '@commitlint/cli': ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0
 
-  '@inthememory/eslint-config@1.24.3':
-    resolution: {integrity: sha512-wc/+CYX7HGBi7CzJNgR+l70lsm+butmOJgBMyBY62mPbezNVWjapxac/hivWMNm2/CbaM+ikA9yMzXQDOalz6Q==, tarball: https://npm.pkg.github.com/download/@inthememory/eslint-config/1.24.3/67df04e0d596e6fcbf05bebfd559ffa1dd03e168}
+  '@inthememory/eslint-config@1.25.0':
+    resolution: {integrity: sha512-TAZ7/JSCuVIUDlDWUCxt+B0Byfw3YUJho4eGQu5tvv4VI3G8kTdLgPadTlUJZ6n22UfGV9UlsxDrNKQPhZFVtw==, tarball: https://npm.pkg.github.com/download/@inthememory/eslint-config/1.25.0/af3a36b66f5335fb01b820cf60e69c3a7a4b8435}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       eslint: 9.x || 10.x
@@ -5553,7 +5553,7 @@ snapshots:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/types': 21.3.0
 
-  '@inthememory/eslint-config@1.24.3(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.1)(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)':
+  '@inthememory/eslint-config@1.25.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.1)(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)':
     dependencies:
       '@inthememory/eslint-plugin-spectra-ui': 6.1.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
       '@tanstack/eslint-plugin-query': 5.108.4(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
