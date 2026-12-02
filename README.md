@@ -57,6 +57,21 @@ For other kind of repository, libraries, monorepo, etc (only dev dependencies wi
 }
 ```
 
+#### Monorepo with apps and libraries
+
+By convention, deployable apps live in `apps/` and libraries in `packages/`. Apps should pin every direct dependency (exact versions): the lock file already makes installs reproducible, and pinning makes each direct upgrade a dedicated PR instead of riding along in lock file maintenance. Libraries keep the default policy. Add the `pinApps` preset on top of `default`:
+
+```json title="renovate.json"
+{
+  "extends": [
+    "github>Inthememory/renovate-config:default",
+    "github>Inthememory/renovate-config//preset/pinApps"
+  ]
+}
+```
+
+Renovate opens a "Pin dependencies" PR for any range already present in `apps/**`. To keep new dependencies exact, also set `save-exact=true` in `.npmrc`.
+
 ### Step 3: Add assignees (important)
 
 Renovate will create many pull request. If something fails or a human action is required, there must be an owner to avoid a stock of waiting pull requests

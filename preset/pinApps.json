@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Pin every direct dependency of the deployable apps under apps/ (app mode). Libraries under packages/ keep the default policy (dev dependencies pinned, ranges kept elsewhere). Pinning keeps lock file maintenance transitive-only and makes each direct bump a dedicated, reviewable PR.",
+  "packageRules": [
+    {
+      "description": "Apps (apps/**): pin dependencies, devDependencies and optionalDependencies. peerDependencies are left to the default policy.",
+      "matchFileNames": ["apps/**"],
+      "matchDepTypes": [
+        "dependencies",
+        "devDependencies",
+        "optionalDependencies"
+      ],
+      "rangeStrategy": "pin"
+    }
+  ]
+}
