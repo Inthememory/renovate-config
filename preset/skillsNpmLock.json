@@ -3,11 +3,13 @@
   "description": "Refresh skills-npm-lock.json after skills-npm or @inthememory/agent-config upgrades when the lockfile is present at the repo root",
   "packageRules": [
     {
-      "description": "When skills-npm or @inthememory/agent-config is upgraded, re-sync skills so the lock and .agents/skills links match the new package versions. The runner is a no-op for repos without skills-npm-lock.json, installs dependencies with the package manager the repo's lockfile names, and is read from a renovate-config checkout mounted at /renovate-config on the Renovate worker.",
+      "description": "When skills-npm or @inthememory/agent-config is upgraded and skills-npm-lock.json exists at the repo root, re-sync skills so the lock and .agents/skills links match the new package versions.",
       "matchManagers": ["npm"],
       "matchPackageNames": ["skills-npm", "@inthememory/agent-config"],
       "postUpgradeTasks": {
-        "commands": ["node /renovate-config/bin/post-upgrade.mjs skills-npm-lock"],
+        "commands": [
+          "if [ -f skills-npm-lock.json ]; then npx skills-npm --force --yes; fi"
+        ],
         "fileFilters": ["skills-npm-lock.json", ".agents/skills/**"],
         "executionMode": "update"
       }
