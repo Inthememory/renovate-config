@@ -83,18 +83,6 @@ Assign a team
 
 > [Read the documentation](https://docs.renovatebot.com/configuration-options/) to improve your configuration.
 
-## Post-upgrade tasks
-
-A preset never inlines a post-upgrade command. It calls the shared runner, `node /renovate-config/bin/post-upgrade.mjs <task>`, which carries the logic, is tested here and fails on an unknown task.
-
-- The runner starts in the repository Renovate is updating and is read from a `renovate-config` checkout that the Renovate worker mounts at `/renovate-config` (the worker must allow that exact command).
-- Renovate never installs dependencies. A task that needs them installs them first with the package manager the repository's lockfile names (`pnpm-lock.yaml`, `yarn.lock`, `bun.lock`, `package-lock.json`), frozen and without lifecycle scripts. A repository with no lockfile fails with a clear message.
-- The runner and its tasks use no dependency: the mounted checkout has no `node_modules`.
-
-| Task              | Does                                                                                                                      |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `skills-npm-lock` | Re-syncs skills with `skills-npm` when the repository root has `skills-npm-lock.json`; otherwise does nothing and exits 0. |
-
 ## License
 
 [UNLICENSED][license-url] © VusionIntelligence
