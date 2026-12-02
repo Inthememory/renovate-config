@@ -4,6 +4,7 @@
   "extends": [
     "github>Inthememory/renovate-config:recommended",
     ":pinOnlyDevDependencies",
-    "github>Inthememory/renovate-config//preset/pinPnpmCatalogDev"
+    "github>Inthememory/renovate-config//preset/pinPnpmCatalogDev",
+    "github>Inthememory/renovate-config//preset/pinApps"
   ]
 }
