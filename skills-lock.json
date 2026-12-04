@@ -1,0 +1,264 @@
+{
+  "skills": {
+    "ask-matt": {
+      "computedHash": "7ff2383b40fe9d8f3e753d267d964fb2b44d120a948fd2a57c3b26ddfc318370",
+      "skillPath": "skills/ask-matt/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "c4-architecture": {
+      "computedHash": "2528e8ea65472b188f160cd95ae6737d6305b8afb6c384a3cc48fcd5284ae768",
+      "skillPath": "skills/softaworks-c4-architecture/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "code-review": {
+      "computedHash": "ce86b40a3d1648a0018b712f0c70704e6c2316b2a9b9e915ab116916a31273dc",
+      "skillPath": "skills/code-review/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "codebase-design": {
+      "computedHash": "d40f025dc1b0f2020663260f38f2bcb8d6ed3523afb11e5fda624b01238677e8",
+      "skillPath": "skills/codebase-design/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "diagnosing-bugs": {
+      "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",
+      "skillPath": "skills/diagnosing-bugs/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "domain-modeling": {
+      "computedHash": "b78689833404148c769077355e12dbe5ad996a158a1e21e58ddf169e439d9d8c",
+      "skillPath": "skills/domain-modeling/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "frontend-design": {
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/anthropics-frontend-design/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "git-guardrails-claude-code": {
+      "computedHash": "7aa92e9d469c6cd0b24ed8accb2e4be681c44c1524d71604c06b4055b7b56482",
+      "skillPath": "skills/git-guardrails-claude-code/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "grill-me": {
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "skillPath": "skills/grill-me/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "grill-with-docs": {
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
+      "skillPath": "skills/grill-with-docs/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "grilling": {
+      "computedHash": "485451958784497cd4c4dbea13cb5bbb579da58fac0d0e45f3bcb310fab68ac7",
+      "skillPath": "skills/grilling/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "handoff": {
+      "computedHash": "f60a2c3688379b7a306b3a7b8dd4120eab39da44c74fa2cb62d6424935f04aa7",
+      "skillPath": "skills/handoff/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "implement": {
+      "computedHash": "560465496ad0669329993bfdd0604e5c93b5c2446309a76f486040010b063908",
+      "skillPath": "skills/implement/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "implement-spec": {
+      "computedHash": "c3474ef320861d793e8b30d41fbdd2cb0ceaa1081bb5c81b7f26c455eb776573",
+      "skillPath": "skills/implement-spec/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "improve-codebase-architecture": {
+      "computedHash": "f0820b18426a7d9a6c823a890988ba0ac70bf0fd596d30d7ef07c88558728c23",
+      "skillPath": "skills/improve-codebase-architecture/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "okf-consume": {
+      "computedHash": "edbeb42f6a6e80a0b460bcb2708ef2d0b43d6ce5e551776a12ef653a058c97e5",
+      "skillPath": "skills/google-okf-consume/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "okf-generate": {
+      "computedHash": "39eb54b2b431930cbd6e110487f31878934957609367f3b32462b47c0a653c9f",
+      "skillPath": "skills/google-okf-generate/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "ponytail": {
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "skillPath": "skills/dietrichgebert-ponytail/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "pr": {
+      "computedHash": "a66195583d0f9323004cdd4da169f93449071f29023671f3e31a916e740f6861",
+      "skillPath": "skills/pr/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "prototype": {
+      "computedHash": "1e3ba2202a5b77b8aa50bc4447432331d6e42590e53ec0935689662cfed199ca",
+      "skillPath": "skills/prototype/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "research": {
+      "computedHash": "7662666af51f8b1672ed7d88360d4b82656da21bb7b11c49e956eeb3036b85d5",
+      "skillPath": "skills/research/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "retro": {
+      "computedHash": "e260aefb7b75b3548a3ee9883afbf8808e521f2e86feec92399617894f83b7c2",
+      "skillPath": "skills/retro/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "setup-matt-pocock-skills": {
+      "computedHash": "9659e7025d4cf1c0a0b40ddff32ed4b8debb87a4b20d7a52ff89c506a638df69",
+      "skillPath": "skills/setup-matt-pocock-skills/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "skill-creator": {
+      "computedHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc",
+      "skillPath": "skills/anthropics-skill-creator/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "tdd": {
+      "computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c",
+      "skillPath": "skills/tdd/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "teach": {
+      "computedHash": "31bb3eed09dd2787e290e933def99fbf7d65044a29119c224af47c01404ab228",
+      "skillPath": "skills/teach/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "to-questionnaire": {
+      "computedHash": "0bcb2b31a45a3d176daa07c16d6532ee7819b802de081090c3fa856702767b13",
+      "skillPath": "skills/to-questionnaire/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "to-spec": {
+      "computedHash": "eb934b5eda9523c7853a2741544bd4721ee1bea471f5a04f8397827f67bdbdda",
+      "skillPath": "skills/to-spec/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "to-tickets": {
+      "computedHash": "17496514c92954f68eacdf2b1221e2ddb39fa231b83f03c70bc7d4422f704b2d",
+      "skillPath": "skills/to-tickets/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "triage": {
+      "computedHash": "4342a07c9ebe0696713ec93a883c46e56503a587a34d824fabab5ca61e3bdfbb",
+      "skillPath": "skills/triage/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "vusion-applying-standards": {
+      "computedHash": "f439eca0259cf88aa2926b33985708b7499b9cd59f660b983ff711ae3b8fc9b8",
+      "skillPath": "skills/vusion-applying-standards/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "vusion-using-knowledge": {
+      "computedHash": "0251bec13be6349cbf225fb220cc315fb6d572575e932fa52536e0ed9ffcee11",
+      "skillPath": "skills/vusion-using-knowledge/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "w5s-using-git-worktrees": {
+      "computedHash": "e4ff725ec02694771ef909e2026745caa82e8de9c8d30e08e1eee304d11ec6bc",
+      "skillPath": "skills/w5s-using-git-worktrees/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "wait-what": {
+      "computedHash": "70c9bf9f5a84b6849760f9492f569d5aa12307a0310323fde5f583144730c26c",
+      "skillPath": "skills/wait-what/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "wayfinder": {
+      "computedHash": "bd82983c105881f6cb0c15e5d029c0d5fca756939b69eebe94e49003069a276f",
+      "skillPath": "skills/wayfinder/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "wizard": {
+      "computedHash": "806f7f7461824054ffaf3344e1e56e5e8a42344e22bdf8d22c6a8117eb9b1c38",
+      "skillPath": "skills/wizard/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    },
+    "writing-for-agents": {
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "skillPath": "skills/writing-for-agents/SKILL.md",
+      "source": "@inthememory/agent-config",
+      "sourceType": "node_modules",
+      "version": "2.2.0"
+    }
+  },
+  "version": 2
+}
