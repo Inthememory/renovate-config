@@ -202,8 +202,8 @@ importers:
         specifier: 2.2.0
         version: 2.2.0
       '@inthememory/commitlint-config':
-        specifier: 1.33.5
-        version: 1.33.5(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))
+        specifier: 1.33.6
+        version: 1.33.6(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))
       '@inthememory/eslint-config':
         specifier: 1.25.0
         version: 1.25.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.1)(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)
@@ -686,8 +686,8 @@ packages:
     engines: {node: '>=20.0.0'}
     hasBin: true
 
-  '@inthememory/commitlint-config@1.33.5':
-    resolution: {integrity: sha512-cRnMJVmw7OpplTjw+78yu2gqdBJpYv7TaBLJs6RY8Wax+HItOCZRUA/MEEvzevJNDdkQRsKxKr98MUaL85cx9g==, tarball: https://npm.pkg.github.com/download/@inthememory/commitlint-config/1.33.5/b85c10fdde46cb7ada5524cec928550936fa32dd}
+  '@inthememory/commitlint-config@1.33.6':
+    resolution: {integrity: sha512-gkhiFRVV2Dsvna7IEuJx0oYx0VWzVVIYhslzcjwHdXbEn6RXKkiFej7uJpii8mAmUrWg7KWoEe4eKjuOiYeqng==, tarball: https://npm.pkg.github.com/download/@inthememory/commitlint-config/1.33.6/aa5deec6cf1064db853c876509ac1fbdd72d7f4f}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       '@commitlint/cli': ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0
@@ -5496,7 +5496,7 @@ snapshots:
 
   '@inthememory/agent-config@2.2.0': {}
 
-  '@inthememory/commitlint-config@1.33.5(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))':
+  '@inthememory/commitlint-config@1.33.6(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))':
     dependencies:
       '@commitlint/cli': 21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3)
       '@commitlint/config-conventional': 21.3.0
