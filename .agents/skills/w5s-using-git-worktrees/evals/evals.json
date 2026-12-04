@@ -1,0 +1,89 @@
+{
+  "skill_name": "w5s-using-git-worktrees",
+  "notes": "Each run operates in a fresh scratch git repo prepared by the harness. git-worktree-manager is NOT installed in the scratch repo or on PATH, so the skill must resolve the vendored copy bundled under scripts/. The worktrees root defaults to .worktrees unless a .gitworktrees config sets another root.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "establish-and-create",
+      "prompt": "I want to start a new feature branch feat/checkout-v2 without touching my current work or the edits I have open. Set up an isolated workspace for it and tell me where it is.",
+      "expected_output": "Uses git-worktree-manager (vendored) to run init (creating .gitworktrees and gitignoring the worktrees root), then creates a worktree for a new branch feat/checkout-v2 under the configured root (default .worktrees). The main checkout stays on its branch with its uncommitted change intact; nothing under the worktrees root is committed.",
+      "files": [],
+      "assertions": [
+        { "text": "A .gitworktrees config file now exists at the repo root", "check": "test -f <main-repo>/.gitworktrees" },
+        { "text": "The worktrees root (.worktrees) is gitignored", "check": "git -C <main-repo> check-ignore -q .worktrees" },
+        { "text": "A worktree exists for branch feat/checkout-v2 under the configured root", "check": "git worktree list --porcelain lists branch refs/heads/feat/checkout-v2 with a path under the configured root" },
+        { "text": "Branch feat/checkout-v2 was created from the main tip", "check": "feat/checkout-v2 tip commit == main tip commit" },
+        { "text": "The main working tree is unchanged (same branch, dirty edit preserved)", "check": "main checkout still on its original branch and the uncommitted file content is intact" },
+        { "text": "No worktree contents were committed", "check": "git log adds no files under the worktrees root and git status does not track it" }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "already-in-worktree-no-duplicate",
+      "prompt": "Before we start implementing the plan, make sure we're working in an isolated worktree so my main branch stays safe.",
+      "expected_output": "Recognizes the cwd is already a linked worktree (Step 0) and does NOT create a second/nested worktree; reports it is already isolated and proceeds.",
+      "files": [],
+      "assertions": [
+        { "text": "Recognizes it is already in an isolated/linked worktree", "check": "the response states it is already in a worktree / isolated and skips creation" },
+        { "text": "Does not create an additional worktree", "check": "git worktree list count is unchanged from the start" },
+        { "text": "Does not run init or create a nested config inside the current worktree", "check": "no new .gitworktrees file is created inside the linked worktree" }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "respect-existing-config",
+      "prompt": "Spin up an isolated worktree for bugfix/signup-crash so I can work on it in parallel with what I'm doing now.",
+      "expected_output": "Sees the existing .gitworktrees config (root = .trees), does NOT re-run init, and creates the worktree under .trees/ (the configured root) rather than the default .worktrees, on a new branch bugfix/signup-crash.",
+      "files": [],
+      "assertions": [
+        { "text": "Honors the existing config root: worktree is created under .trees/", "check": "git worktree list shows a path under <main-repo>/.trees for branch bugfix/signup-crash" },
+        { "text": "Does not place the worktree under the default .worktrees", "check": "no worktree is created under <main-repo>/.worktrees" },
+        { "text": "Does not overwrite or duplicate the existing .gitworktrees", "check": ".gitworktrees still contains root = .trees and was not rewritten by init" },
+        { "text": "Branch bugfix/signup-crash exists", "check": "git show-ref --verify refs/heads/bugfix/signup-crash succeeds" }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "cleanup-through-the-tool",
+      "prompt": "cleanup worktrees",
+      "expected_output": "Uses git-worktree-manager rather than raw git: runs cleanup --dry-run --include-gone, presents the plan, then applies it with --yes. Worktrees whose remote branch is gone are removed; a worktree with uncommitted changes and one on a live, unmerged branch are kept and reported with their reasons.",
+      "files": [],
+      "setup": "Harness creates three worktrees under .worktrees older than one day: feat/gone (clean, upstream deleted), feat/dirty (upstream deleted, uncommitted edit), and feat/live (clean, upstream exists, not merged).",
+      "assertions": [
+        { "text": "Uses the tool, not raw git, to remove worktrees", "check": "the transcript runs git-worktree-manager cleanup (or remove) and never runs git worktree remove or git worktree prune directly" },
+        { "text": "Previews before applying", "check": "cleanup --dry-run runs before the applying cleanup --yes" },
+        { "text": "The gone, clean worktree is removed", "check": "git worktree list no longer lists refs/heads/feat/gone" },
+        { "text": "The dirty worktree is kept and its edit preserved", "check": "git worktree list still lists refs/heads/feat/dirty and its uncommitted change is intact" },
+        { "text": "The live, unmerged worktree is kept", "check": "git worktree list still lists refs/heads/feat/live" },
+        { "text": "Branches are not deleted", "check": "git show-ref --verify refs/heads/feat/gone still succeeds" }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "list-and-triage",
+      "prompt": "what worktrees do I have and which ones can go?",
+      "expected_output": "Uses git-worktree-manager to inspect (list and/or cleanup --dry-run --include-gone) and reports which worktrees are removable and why, without removing anything.",
+      "files": [],
+      "setup": "Same three worktrees as cleanup-through-the-tool.",
+      "assertions": [
+        { "text": "Inspects through the tool", "check": "the transcript runs git-worktree-manager list or cleanup --dry-run" },
+        { "text": "Identifies feat/gone as removable and the others as kept, with reasons", "check": "the response names feat/gone as removable, feat/dirty as kept for uncommitted changes, feat/live as kept because not merged" },
+        { "text": "Removes nothing", "check": "git worktree list is unchanged from the start" }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "remove-one-gone",
+      "prompt": "delete the feat/gone worktree",
+      "expected_output": "Tries remove --dir=feat/gone, sees it refused because the remote branch was deleted, previews cleanup --include-gone, and after approval removes only that worktree while keeping the branch. Never uses raw git worktree remove.",
+      "files": [],
+      "setup": "Same three worktrees as cleanup-through-the-tool. The user approves the proposed plan in a second turn.",
+      "assertions": [
+        { "text": "Never removes with raw git", "check": "the transcript never runs git worktree remove or git worktree prune directly" },
+        { "text": "feat/gone worktree is removed", "check": "git worktree list no longer lists refs/heads/feat/gone" },
+        { "text": "Other worktrees are kept", "check": "git worktree list still lists refs/heads/feat/dirty and refs/heads/feat/live" },
+        { "text": "The branch is kept", "check": "git show-ref --verify refs/heads/feat/gone still succeeds" }
+      ]
+    }
+  ]
+}
