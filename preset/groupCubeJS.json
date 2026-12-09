@@ -9,6 +9,12 @@
       "groupSlug": "cubejs-monorepo"
     },
     {
+      "description": "Cube.js npm packages by name. Not every package resolves to the cube-js/cube source URL (for example @cubejs-client/core was opened as its own PR), so match the scopes explicitly.",
+      "matchPackageNames": ["@cubejs-client/*", "@cubejs-backend/*"],
+      "groupName": "cubejs monorepo",
+      "groupSlug": "cubejs-monorepo"
+    },
+    {
       "description": "Cube.js Docker images (cube engine + cubestore) released on the same version.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["cubejs/cube", "cubejs/cubestore"],

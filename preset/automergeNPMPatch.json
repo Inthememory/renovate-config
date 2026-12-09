@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Automerge patch updates of npm runtime dependencies once CI is green. Minor and major updates stay manual.",
+  "packageRules": [
+    {
+      "description": "npm runtime dependencies: automerge patch.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    }
+  ]
+}

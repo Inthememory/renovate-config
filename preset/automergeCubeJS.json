@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Automerge the Cube.js group (npm packages and Docker images) on minor and patch updates once CI is green. Majors stay manual.",
+  "packageRules": [
+    {
+      "description": "Cube.js npm packages and Docker images: automerge minor and patch.",
+      "matchPackageNames": [
+        "@cubejs-client/*",
+        "@cubejs-backend/*",
+        "cubejs/cube",
+        "cubejs/cubestore"
+      ],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    }
+  ]
+}
