@@ -23,31 +23,15 @@ describe('groupCubeJS preset', () => {
 });
 
 describe('automergeNPM preset', () => {
-  const [automergeRule, ...exceptions] = automergeNPM.packageRules;
-
-  test('automerges minor and patch of runtime dependencies only', () => {
-    expect(automergeRule?.matchManagers).toEqual(['npm']);
-    expect(automergeRule?.matchDepTypes).toEqual(['dependencies']);
-    expect(automergeRule?.matchUpdateTypes).toEqual(['minor', 'patch']);
-    expect(automergeRule?.automerge).toBe(true);
-  });
-
-  test('never automerges a major', () => {
-    expect(automergeRule?.matchUpdateTypes).not.toContain('major');
-  });
-
-  test('exceptions come after the automerge rule so they win', () => {
-    expect(exceptions.length).toBeGreaterThan(0);
-
-    for (const exception of exceptions) {
-      expect(exception.automerge).toBe(false);
-    }
-  });
-
-  test('0.x and prerelease versions are exceptions', () => {
-    expect(exceptions.map((rule) => rule.matchCurrentVersion)).toEqual([
-      '/^0\\./',
-      '/-/',
+  test('automerges aws-sdk only, not every runtime dependency', () => {
+    expect(automergeNPM.packageRules).toEqual([
+      {
+        matchManagers: ['npm'],
+        matchDepTypes: ['dependencies'],
+        matchUpdateTypes: ['minor', 'patch'],
+        matchPackageNames: ['aws-sdk'],
+        automerge: true,
+      },
     ]);
   });
 });
