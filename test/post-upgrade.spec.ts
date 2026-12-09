@@ -4,11 +4,14 @@ import base from '../_base.json';
 import postUpgrade from '../preset/postUpgrade.json';
 
 describe('post-upgrade hook preset', () => {
-  test('runs exactly the two commands allowed on the VuOps runner', () => {
+  test('runs exactly the one command allowed on the VuOps runner', () => {
     expect(postUpgrade.postUpgradeTasks.commands).toEqual([
-      'if make -r -n post-upgrade >/dev/null 2>&1; then make post-upgrade; fi',
       'for f in .renovate/post-upgrade*; do if [ -f "$f" ] && [ -x "$f" ]; then "$f" || exit 1; fi; done',
     ]);
+  });
+
+  test('does not run a make target: the hook is scripts in .renovate/ only', () => {
+    expect(postUpgrade.postUpgradeTasks.commands.join('\n')).not.toMatch(/\bmake\b/);
   });
 
   test('runs once per branch with the upgrades as data and commits every changed file', () => {
