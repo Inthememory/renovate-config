@@ -79,6 +79,17 @@ Two opt-in presets refresh the committed agent skills when `@inthememory/agent-c
 
 > **Known limitation:** Renovate does not install dependencies before post-upgrade tasks, so the `skills` binary (and the new `@inthememory/agent-config` version) may not be in `node_modules` when the task runs, and the refresh can fail or be stale. This is tracked in [VINTELPL-452](https://ses-esl.atlassian.net/browse/VINTELPL-452). Until it is solved, run `pnpm install` on the Renovate branch to refresh the skills.
 
+### Post-upgrade commands
+
+The VuOps allowlist accepts a command that starts with `make`, `npm`, `pnpm`, `bun`, `yarn`, or `bundle`, and runs it in a shell. That is acceptable. The command is in `renovate.json`, and the `Makefile` or script it calls is in the repository, so both are pull-request reviewed before they can run. After merge, that code runs as the Renovate process. It is the same trust as any other merged script. pnpm's `allowBuilds` list still decides which dependency install scripts may run. The repository's own `postinstall` still runs.
+
+Keep it that way:
+
+- Review every change to a `postUpgradeTasks` command, a `Makefile`, and `.renovate/post-upgrade*`. A repository without that review must not be on this runner.
+- Add a new allowlist entry as one exact string, anchored at both ends. An entry anchored only at the start (`^pnpm`) also allows `pnpm … && something-else` while the shell is on.
+- Do not set `dangerouslyAllowAllBuilds`, and do not reinstall with every dependency script enabled. Approve a dependency build by name in `allowBuilds`.
+- Do not give the hook tokens beyond what the runner already has for that repository.
+
 ### Step 3: Add assignees (important)
 
 Renovate will create many pull request. If something fails or a human action is required, there must be an owner to avoid a stock of waiting pull requests
