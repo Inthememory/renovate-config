@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Post-upgrade hook: once per branch after every update, lock file maintenance included, run the repository's make post-upgrade target when it exists, then every executable .renovate/post-upgrade* file (see docs/adr/0004-post-upgrade-hook-convention.md).",
+  "postUpgradeTasks": {
+    "commands": [
+      "if make -r -n post-upgrade >/dev/null 2>&1; then make post-upgrade; fi",
+      "for f in .renovate/post-upgrade*; do if [ -f \"$f\" ] && [ -x \"$f\" ]; then \"$f\" || exit 1; fi; done"
+    ],
+    "dataFileTemplate": "{{{toJSON upgrades}}}",
+    "executionMode": "branch"
+  }
+}
