@@ -71,8 +71,10 @@ The first runs the `post-upgrade` Makefile target when it exists. The second run
 To opt in, add a `post-upgrade` target to the `Makefile`:
 
 ```makefile
+.PHONY: post-upgrade
 post-upgrade:
-	uv export --frozen --no-dev -o requirements/runtime.txt
+	command -v uv >/dev/null 2>&1 || install-tool uv "$$(awk '$$1 == "uv" { print $$2 }' .tool-versions)"
+	./scripts/export_requirements.sh
 ```
 
 Or commit an executable script with a shebang (`git add --chmod=+x .renovate/post-upgrade.sh`). Scripts take no arguments: the upgrades are a JSON array in the file named by `$RENOVATE_POST_UPGRADE_COMMAND_DATA_FILE`.
@@ -86,7 +88,7 @@ jq -r '.[].depName' "$RENOVATE_POST_UPGRADE_COMMAND_DATA_FILE"
 Limits:
 
 - Renovate installs no dependencies before the hook, so install your own tools (for example `install-tool uv <version>`).
-- Recipes run under the Renovate image's shell. Keep them POSIX.
+- The hook runs in the Renovate image: `/bin/sh` is `dash`, and `make`, `git`, `jq` and `install-tool` are there, but `zsh`, Python and `uv` are not. Keep recipes POSIX. A `Makefile` that sets `SHELL := /bin/zsh` needs `post-upgrade: SHELL := /bin/sh`.
 - A non-zero exit fails the `renovate/artifacts` check. The PR still opens.
 - A repository-level `postUpgradeTasks` replaces the preset's. If you override it, list both commands again.
 - Mend-hosted Renovate cannot run the hook, so its PRs show a failed `renovate/artifacts` check.
