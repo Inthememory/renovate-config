@@ -17,8 +17,7 @@ describe('security preset', () => {
 
   test('digest updates are not held by minimum release age', () => {
     const digestRule = security.packageRules.find((rule) =>
-      rule.matchUpdateTypes?.includes('digest'),
-    );
+      rule.matchUpdateTypes?.includes('digest'));
 
     expect(digestRule?.matchUpdateTypes).toEqual(['digest', 'pinDigest']);
     expect(digestRule?.minimumReleaseAge).toBeNull();
