@@ -63,27 +63,52 @@ By convention, deployable apps live in `apps/` and libraries in `packages/`. The
 
 Renovate opens a "Pin dependencies" PR for any range already present in `apps/**`. To keep new dependencies exact, also set `save-exact=true` in `.npmrc`. `pinApps` can also be extended on its own: `github>Inthememory/renovate-config//preset/pinApps`.
 
-### Optional: refresh agent skills after upgrades
+### Post-upgrade hook
 
-Two opt-in presets refresh the committed agent skills when `@inthememory/agent-config` (or the skills tool) is upgraded. Both run a post-upgrade task and commit the result with the upgrade PR.
+The `postUpgrade` preset is part of `default` through `_base`, so no extra config is needed. Once per branch, after every update (lock file maintenance included) and before the commit, Renovate runs:
 
-| Preset | Repositories | Tool and lock file | Command |
-| --- | --- | --- | --- |
-| `skillsNpmLock` (legacy, already part of `_base`) | skills-npm | `skills-npm`, `skills-npm-lock.json` | `if [ -f skills-npm-lock.json ]; then npx skills-npm --force --yes; fi` |
-| `skillsLock` | skills CLI | `skills`, `skills-lock.json` | `if [ -f skills-lock.json ]; then npm run --if-present skills:sync; fi` |
-
-```json title="renovate.json"
-{
-  "extends": [
-    "github>Inthememory/renovate-config:default",
-    "github>Inthememory/renovate-config//preset/skillsLock"
-  ]
-}
+```sh
+if make -r -n post-upgrade >/dev/null 2>&1; then make post-upgrade; fi
+for f in .renovate/post-upgrade*; do if [ -f "$f" ] && [ -x "$f" ]; then "$f" || exit 1; fi; done
 ```
 
-`skillsLock` runs the repository's own `skills:sync` script (`skills sync --copy …`, without `--frozen-lockfile`, so an intentional lock update is written) when `skills` or `@inthememory/agent-config` is upgraded, and keeps only `skills-lock.json` and `.agents/skills/**` in the PR. It does nothing when `skills-lock.json` is absent. The Renovate host must allow the command (`allowedCommands`, with `allowShellExecutorForPostUpgradeCommands` since the command is a shell `if`).
+The first runs the `post-upgrade` Makefile target when it exists. The probe ignores make's built-in rules (`-r`), so a root `post-upgrade.sh` or `post-upgrade.c` is not mistaken for a target. A target whose dry run fails (a missing prerequisite, a broken `include`) is skipped without an error. The second runs every executable `.renovate/post-upgrade*` file in alphabetical order, in any language through its shebang, and stops at the first failure. Whatever the hook changes is committed to the Renovate PR. See [ADR 0004](docs/adr/0004-post-upgrade-hook-convention.md).
 
-> **Known limitation:** Renovate does not install dependencies before post-upgrade tasks, so the `skills` binary (and the new `@inthememory/agent-config` version) may not be in `node_modules` when the task runs, and the refresh can fail or be stale. This is tracked in [VINTELPL-452](https://ses-esl.atlassian.net/browse/VINTELPL-452). Until it is solved, run `pnpm install` on the Renovate branch to refresh the skills.
+To opt in, add a `post-upgrade` target to the `Makefile`:
+
+```makefile
+.PHONY: post-upgrade
+post-upgrade:
+	command -v uv >/dev/null 2>&1 || install-tool uv "$$(awk '$$1 == "uv" { print $$2 }' .tool-versions)"
+	./scripts/export_requirements.sh
+```
+
+Or commit an executable script with a shebang (`git add --chmod=+x .renovate/post-upgrade.sh`). Scripts take no arguments: the upgrades are a JSON array in the file named by `$RENOVATE_POST_UPGRADE_COMMAND_DATA_FILE`.
+
+```bash title=".renovate/post-upgrade.sh"
+#!/usr/bin/env bash
+set -euo pipefail
+jq -r '.[].depName' "$RENOVATE_POST_UPGRADE_COMMAND_DATA_FILE"
+```
+
+Limits:
+
+- Renovate installs no dependencies before the hook, so install your own tools (for example `install-tool uv <version>`).
+- The hook runs in the Renovate image: `/bin/sh` is `dash`, and `make`, `git`, `jq` and `install-tool` are there, but `zsh`, Python and `uv` are not. Keep recipes POSIX. A `Makefile` that sets `SHELL := /bin/zsh` needs `post-upgrade: SHELL := /bin/sh`.
+- A non-zero exit fails the `renovate/artifacts` check. The PR still opens.
+- A repository-level `postUpgradeTasks` replaces the preset's. If you override it, list both commands again.
+- Mend-hosted Renovate cannot run the hook, so its PRs show a failed `renovate/artifacts` check.
+
+### Post-upgrade commands
+
+The VuOps allowlist accepts a command that starts with `make`, `npm`, `pnpm`, `bun`, `yarn`, or `bundle`, and runs it in a shell. That is acceptable. The command is in `renovate.json`, and the `Makefile` or script it calls is in the repository, so both are pull-request reviewed before they can run. After merge, that code runs as the Renovate process. It is the same trust as any other merged script. pnpm's `allowBuilds` list still decides which dependency install scripts may run. The repository's own `postinstall` still runs.
+
+Keep it that way:
+
+- Review every change to a `postUpgradeTasks` command, a `Makefile`, and `.renovate/post-upgrade*`. A repository without that review must not be on this runner.
+- Add a new allowlist entry as one exact string, anchored at both ends. An entry anchored only at the start (`^pnpm`) also allows `pnpm … && something-else` while the shell is on.
+- Do not set `dangerouslyAllowAllBuilds`, and do not reinstall with every dependency script enabled. Approve a dependency build by name in `allowBuilds`.
+- Do not give the hook tokens beyond what the runner already has for that repository.
 
 ### Step 3: Add assignees (important)
 
