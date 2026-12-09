@@ -1,5 +1,7 @@
 # One post-upgrade hook for every repository
 
+> **Superseded in part by [ADR 0005](0005-post-upgrade-scripts-only.md):** the `make post-upgrade` command described below was dropped. Only the `.renovate/post-upgrade*` loop remains.
+
 Some files must be regenerated when Renovate updates a dependency, and Renovate only commits what its post-upgrade tasks write. Two cases failed. The skills refresh presets (`skillsNpmLock`, `skillsLock`) ran commands the VuOps runner's allowlist rejects, and they needed tools Renovate never installs. In Vusion Intelligence Platform, `requirements/runtime.txt` was never regenerated after `uv.lock` updates, so CI failed on VIP #1044, #1065 and #1068. Adding one preset rule and one allowlist entry per case does not scale. Tracked in [VINTELPL-452](https://ses-esl.atlassian.net/browse/VINTELPL-452).
 
 We add one `postUpgrade` preset, part of `_base`, that runs once per branch (`executionMode: "branch"`) after every update, lock file maintenance included, before the commit:

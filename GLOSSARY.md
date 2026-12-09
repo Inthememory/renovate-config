@@ -13,7 +13,7 @@ Renovate's depType for entries in the pnpm named catalog `dev`. Not the default 
 _Avoid_: pnpm.catalog, catalog.dev (as a Renovate matcher without the `pnpm.` prefix)
 
 **Post-upgrade hook**:
-The convention that, after Renovate updates a branch, runs the repository's `make post-upgrade` target when it exists, then every executable `.renovate/post-upgrade*` file. Set by the `postUpgrade` preset.
+The convention that, after Renovate updates a branch, runs every executable `.renovate/post-upgrade*` file. A `make post-upgrade` target is not run. Set by the `postUpgrade` preset.
 _Avoid_: Post-upgrade task (when meaning the convention rather than Renovate's `postUpgradeTasks` option)
 
 **Project-config package**:
