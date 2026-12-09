@@ -6,7 +6,7 @@ import postUpgrade from '../preset/postUpgrade.json';
 describe('post-upgrade hook preset', () => {
   test('runs exactly the two commands allowed on the VuOps runner', () => {
     expect(postUpgrade.postUpgradeTasks.commands).toEqual([
-      'if make -n post-upgrade >/dev/null 2>&1; then make post-upgrade; fi',
+      'if make -r -n post-upgrade >/dev/null 2>&1; then make post-upgrade; fi',
       'for f in .renovate/post-upgrade*; do if [ -f "$f" ] && [ -x "$f" ]; then "$f" || exit 1; fi; done',
     ]);
   });

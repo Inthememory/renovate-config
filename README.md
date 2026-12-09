@@ -62,11 +62,11 @@ For other kind of repository, libraries, monorepo, etc (only dev dependencies wi
 The `postUpgrade` preset is part of `default` through `_base`, so no extra config is needed. Once per branch, after every update (lock file maintenance included) and before the commit, Renovate runs:
 
 ```sh
-if make -n post-upgrade >/dev/null 2>&1; then make post-upgrade; fi
+if make -r -n post-upgrade >/dev/null 2>&1; then make post-upgrade; fi
 for f in .renovate/post-upgrade*; do if [ -f "$f" ] && [ -x "$f" ]; then "$f" || exit 1; fi; done
 ```
 
-The first runs the `post-upgrade` Makefile target when it exists. The second runs every executable `.renovate/post-upgrade*` file in alphabetical order, in any language through its shebang, and stops at the first failure. Whatever the hook changes is committed to the Renovate PR. See [ADR 0004](docs/adr/0004-post-upgrade-hook-convention.md).
+The first runs the `post-upgrade` Makefile target when it exists. The probe ignores make's built-in rules (`-r`), so a root `post-upgrade.sh` or `post-upgrade.c` is not mistaken for a target. A target whose dry run fails (a missing prerequisite, a broken `include`) is skipped without an error. The second runs every executable `.renovate/post-upgrade*` file in alphabetical order, in any language through its shebang, and stops at the first failure. Whatever the hook changes is committed to the Renovate PR. See [ADR 0004](docs/adr/0004-post-upgrade-hook-convention.md).
 
 To opt in, add a `post-upgrade` target to the `Makefile`:
 
