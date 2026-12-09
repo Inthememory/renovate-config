@@ -398,8 +398,6 @@ pnpm-lock.yaml.bak
 .pnpm-cache/
 # Turbo
 .turbo
-# skills-npm
-**/skills/npm-*
 # Databricks CLI (no Toptal template)
 .databricks/
 .databrickscfg

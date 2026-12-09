@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Refresh skills-lock.json and .agents/skills after skills or @inthememory/agent-config upgrades, for repositories using the skills CLI. Runs the consumer's skills:sync script (non-frozen, so intentional lock updates are written). Known limitation: Renovate does not install dependencies before post-upgrade tasks, so the skills binary may be missing (https://ses-esl.atlassian.net/browse/VINTELPL-452).",
+  "packageRules": [
+    {
+      "description": "When skills or @inthememory/agent-config is upgraded and skills-lock.json exists at the repo root, run the skills:sync script so the lock and the copied .agents/skills match the new package versions. Renovate does not install dependencies in post-upgrade tasks: the refresh fails when skills is not installed (VINTELPL-452).",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["skills", "@inthememory/agent-config"],
+      "postUpgradeTasks": {
+        "commands": [
+          "if [ -f skills-lock.json ]; then npm run --if-present skills:sync; fi"
+        ],
+        "fileFilters": ["skills-lock.json", ".agents/skills/**"],
+        "executionMode": "update"
+      }
+    }
+  ]
+}

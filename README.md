@@ -63,6 +63,28 @@ By convention, deployable apps live in `apps/` and libraries in `packages/`. The
 
 Renovate opens a "Pin dependencies" PR for any range already present in `apps/**`. To keep new dependencies exact, also set `save-exact=true` in `.npmrc`. `pinApps` can also be extended on its own: `github>Inthememory/renovate-config//preset/pinApps`.
 
+### Optional: refresh agent skills after upgrades
+
+Two opt-in presets refresh the committed agent skills when `@inthememory/agent-config` (or the skills tool) is upgraded. Both run a post-upgrade task and commit the result with the upgrade PR.
+
+| Preset | Repositories | Tool and lock file | Command |
+| --- | --- | --- | --- |
+| `skillsNpmLock` (legacy, already part of `_base`) | skills-npm | `skills-npm`, `skills-npm-lock.json` | `if [ -f skills-npm-lock.json ]; then npx skills-npm --force --yes; fi` |
+| `skillsLock` | skills CLI | `skills`, `skills-lock.json` | `if [ -f skills-lock.json ]; then npm run --if-present skills:sync; fi` |
+
+```json title="renovate.json"
+{
+  "extends": [
+    "github>Inthememory/renovate-config:default",
+    "github>Inthememory/renovate-config//preset/skillsLock"
+  ]
+}
+```
+
+`skillsLock` runs the repository's own `skills:sync` script (`skills sync --copy …`, without `--frozen-lockfile`, so an intentional lock update is written) when `skills` or `@inthememory/agent-config` is upgraded, and keeps only `skills-lock.json` and `.agents/skills/**` in the PR. It does nothing when `skills-lock.json` is absent. The Renovate host must allow the command (`allowedCommands`, with `allowShellExecutorForPostUpgradeCommands` since the command is a shell `if`).
+
+> **Known limitation:** Renovate does not install dependencies before post-upgrade tasks, so the `skills` binary (and the new `@inthememory/agent-config` version) may not be in `node_modules` when the task runs, and the refresh can fail or be stale. This is tracked in [VINTELPL-452](https://ses-esl.atlassian.net/browse/VINTELPL-452). Until it is solved, run `pnpm install` on the Renovate branch to refresh the skills.
+
 ### Step 3: Add assignees (important)
 
 Renovate will create many pull request. If something fails or a human action is required, there must be an owner to avoid a stock of waiting pull requests
