@@ -57,27 +57,39 @@ For other kind of repository, libraries, monorepo, etc (only dev dependencies wi
 }
 ```
 
-### Optional: refresh agent skills after upgrades
+### Post-upgrade hook
 
-Two opt-in presets refresh the committed agent skills when `@inthememory/agent-config` (or the skills tool) is upgraded. Both run a post-upgrade task and commit the result with the upgrade PR.
+The `postUpgrade` preset is part of `default` through `_base`, so no extra config is needed. Once per branch, after every update (lock file maintenance included) and before the commit, Renovate runs:
 
-| Preset | Repositories | Tool and lock file | Command |
-| --- | --- | --- | --- |
-| `skillsNpmLock` (legacy, already part of `_base`) | skills-npm | `skills-npm`, `skills-npm-lock.json` | `if [ -f skills-npm-lock.json ]; then npx skills-npm --force --yes; fi` |
-| `skillsLock` | skills CLI | `skills`, `skills-lock.json` | `if [ -f skills-lock.json ]; then npm run --if-present skills:sync; fi` |
-
-```json title="renovate.json"
-{
-  "extends": [
-    "github>Inthememory/renovate-config:default",
-    "github>Inthememory/renovate-config//preset/skillsLock"
-  ]
-}
+```sh
+if make -n post-upgrade >/dev/null 2>&1; then make post-upgrade; fi
+for f in .renovate/post-upgrade*; do if [ -f "$f" ] && [ -x "$f" ]; then "$f" || exit 1; fi; done
 ```
 
-`skillsLock` runs the repository's own `skills:sync` script (`skills sync --copy …`, without `--frozen-lockfile`, so an intentional lock update is written) when `skills` or `@inthememory/agent-config` is upgraded, and keeps only `skills-lock.json` and `.agents/skills/**` in the PR. It does nothing when `skills-lock.json` is absent. The Renovate host must allow the command (`allowedCommands`, with `allowShellExecutorForPostUpgradeCommands` since the command is a shell `if`).
+The first runs the `post-upgrade` Makefile target when it exists. The second runs every executable `.renovate/post-upgrade*` file in alphabetical order, in any language through its shebang, and stops at the first failure. Whatever the hook changes is committed to the Renovate PR. See [ADR 0004](docs/adr/0004-post-upgrade-hook-convention.md).
 
-> **Known limitation:** Renovate does not install dependencies before post-upgrade tasks, so the `skills` binary (and the new `@inthememory/agent-config` version) may not be in `node_modules` when the task runs, and the refresh can fail or be stale. This is tracked in [VINTELPL-452](https://ses-esl.atlassian.net/browse/VINTELPL-452). Until it is solved, run `pnpm install` on the Renovate branch to refresh the skills.
+To opt in, add a `post-upgrade` target to the `Makefile`:
+
+```makefile
+post-upgrade:
+	uv export --frozen --no-dev -o requirements/runtime.txt
+```
+
+Or commit an executable script with a shebang (`git add --chmod=+x .renovate/post-upgrade.sh`). Scripts take no arguments: the upgrades are a JSON array in the file named by `$RENOVATE_POST_UPGRADE_COMMAND_DATA_FILE`.
+
+```bash title=".renovate/post-upgrade.sh"
+#!/usr/bin/env bash
+set -euo pipefail
+jq -r '.[].depName' "$RENOVATE_POST_UPGRADE_COMMAND_DATA_FILE"
+```
+
+Limits:
+
+- Renovate installs no dependencies before the hook, so install your own tools (for example `install-tool uv <version>`).
+- Recipes run under the Renovate image's shell. Keep them POSIX.
+- A non-zero exit fails the `renovate/artifacts` check. The PR still opens.
+- A repository-level `postUpgradeTasks` replaces the preset's. If you override it, list both commands again.
+- Mend-hosted Renovate cannot run the hook, so its PRs show a failed `renovate/artifacts` check.
 
 ### Post-upgrade commands
 
