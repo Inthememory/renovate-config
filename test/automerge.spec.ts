@@ -26,11 +26,11 @@ describe('automergeNPM preset', () => {
   test('automerges aws-sdk only, not every runtime dependency', () => {
     expect(automergeNPM.packageRules).toEqual([
       {
-        matchManagers: ['npm'],
-        matchDepTypes: ['dependencies'],
-        matchUpdateTypes: ['minor', 'patch'],
-        matchPackageNames: ['aws-sdk'],
         automerge: true,
+        matchDepTypes: ['dependencies'],
+        matchManagers: ['npm'],
+        matchPackageNames: ['aws-sdk'],
+        matchUpdateTypes: ['minor', 'patch'],
       },
     ]);
   });
