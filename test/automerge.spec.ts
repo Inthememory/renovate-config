@@ -1,16 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
-import automergeCubeJS from '../preset/automergeCubeJS.json';
-import automergeNPMPatch from '../preset/automergeNPMPatch.json';
-import automergeRecommended from '../preset/automergeRecommended.json';
+import automergeNPM from '../preset/automergeNPM.json';
 import groupCubeJS from '../preset/groupCubeJS.json';
-
-const CUBEJS_PACKAGES = [
-  '@cubejs-client/*',
-  '@cubejs-backend/*',
-  'cubejs/cube',
-  'cubejs/cubestore',
-];
 
 describe('groupCubeJS preset', () => {
   test('groups the npm scopes by name, not only by source URL', () => {
@@ -31,36 +22,32 @@ describe('groupCubeJS preset', () => {
   });
 });
 
-describe('automergeCubeJS preset', () => {
-  test('automerges minor and patch of the npm packages and Docker images', () => {
-    expect(automergeCubeJS.packageRules).toHaveLength(1);
+describe('automergeNPM preset', () => {
+  const [automergeRule, ...exceptions] = automergeNPM.packageRules;
 
-    const [rule] = automergeCubeJS.packageRules;
-
-    expect(rule?.matchPackageNames).toEqual(CUBEJS_PACKAGES);
-    expect(rule?.matchUpdateTypes).toEqual(['minor', 'patch']);
-    expect(rule?.automerge).toBe(true);
+  test('automerges minor and patch of runtime dependencies only', () => {
+    expect(automergeRule?.matchManagers).toEqual(['npm']);
+    expect(automergeRule?.matchDepTypes).toEqual(['dependencies']);
+    expect(automergeRule?.matchUpdateTypes).toEqual(['minor', 'patch']);
+    expect(automergeRule?.automerge).toBe(true);
   });
-});
 
-describe('automergeNPMPatch preset', () => {
-  test('automerges patch of runtime dependencies only', () => {
-    const [rule] = automergeNPMPatch.packageRules;
-
-    expect(rule?.matchManagers).toEqual(['npm']);
-    expect(rule?.matchDepTypes).toEqual(['dependencies']);
-    expect(rule?.matchUpdateTypes).toEqual(['patch']);
-    expect(rule?.automerge).toBe(true);
+  test('never automerges a major', () => {
+    expect(automergeRule?.matchUpdateTypes).not.toContain('major');
   });
-});
 
-describe('automergeRecommended preset', () => {
-  test('includes the Cube.js and runtime patch presets', () => {
-    expect(automergeRecommended.extends).toContain(
-      'github>Inthememory/renovate-config//preset/automergeCubeJS',
-    );
-    expect(automergeRecommended.extends).toContain(
-      'github>Inthememory/renovate-config//preset/automergeNPMPatch',
-    );
+  test('exceptions come after the automerge rule so they win', () => {
+    expect(exceptions.length).toBeGreaterThan(0);
+
+    for (const exception of exceptions) {
+      expect(exception.automerge).toBe(false);
+    }
+  });
+
+  test('0.x and prerelease versions are exceptions', () => {
+    expect(exceptions.map((rule) => rule.matchCurrentVersion)).toEqual([
+      '/^0\\./',
+      '/-/',
+    ]);
   });
 });
