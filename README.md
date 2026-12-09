@@ -49,13 +49,19 @@ Later, when the PR amount is lower and the application you should remove to `saf
 
 #### General purpose
 
-For other kind of repository, libraries, monorepo, etc (only dev dependencies will be pinned), use this configuration:
+For other kind of repository, libraries, monorepo, etc (dev dependencies, and all dependencies under `apps/`, will be pinned), use this configuration:
 
 ```json title="renovate.json"
 {
   "extends": ["github>Inthememory/renovate-config:default"]
 }
 ```
+
+#### Monorepo with apps and libraries
+
+By convention, deployable apps live in `apps/` and libraries in `packages/`. The `default` configuration includes the `pinApps` preset: every direct dependency under `apps/**` is pinned (exact versions), while libraries keep the default policy. The lock file already makes installs reproducible; pinning makes each direct upgrade a dedicated PR instead of riding along in lock file maintenance.
+
+Renovate opens a "Pin dependencies" PR for any range already present in `apps/**`. To keep new dependencies exact, also set `save-exact=true` in `.npmrc`. `pinApps` can also be extended on its own: `github>Inthememory/renovate-config//preset/pinApps`.
 
 ### Optional: refresh agent skills after upgrades
 
