@@ -44,7 +44,7 @@
     "@inthememory/agent-config": "2.2.1",
     "@inthememory/commitlint-config": "1.33.7",
     "@inthememory/eslint-config": "1.25.1",
-    "@inthememory/lefthook-config": "1.14.4",
+    "@inthememory/lefthook-config": "1.14.5",
     "@inthememory/tsconfig": "1.1.4",
     "@inthememory/vitest-config": "4.1.4",
     "eslint": "10.16.0",
