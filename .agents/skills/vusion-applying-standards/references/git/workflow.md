@@ -18,7 +18,7 @@ The branch carries one change. Merge it the same day when you can; two days is t
 
 ### Pull request: review and green CI before merge
 
-Open a pull request for every short-lived branch. Review and green CI run before the merge. A red or unfinished change does not land on `main`. Commit messages stay on the [Commit](./commit.md) standard.
+Open a pull request for every short-lived branch. Review and green CI run before the merge. A red or unfinished change does not land on `main`. Commit messages stay on the [Commit](./commit.md) standard, and the pull request title follows the [Pull request](./pull-request.md) standard.
 
 ### Data platform production follows `main`
 
