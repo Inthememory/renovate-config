@@ -45,7 +45,7 @@ describe('.renovate/post-upgrade.sh', () => {
       'install-tool mise latest [pnpm=]',
       'mise install [pnpm=pnpm]',
       'mise exec -- pnpm install --frozen-lockfile --ignore-scripts [pnpm=pnpm]',
-      'mise exec -- pnpm run skills:sync [pnpm=pnpm]',
+      'mise exec -- pnpm run skills:sync --no-frozen-lockfile [pnpm=pnpm]',
     ]);
   });
 });
