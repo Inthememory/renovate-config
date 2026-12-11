@@ -214,8 +214,8 @@ importers:
         specifier: 1.1.4
         version: 1.1.4(typescript@6.0.3)
       '@inthememory/vitest-config':
-        specifier: 4.1.4
-        version: 4.1.4(vitest@5.1.2)
+        specifier: 4.1.5
+        version: 4.1.5(vitest@5.1.2)
       eslint:
         specifier: 10.16.0
         version: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -710,8 +710,8 @@ packages:
     peerDependencies:
       typescript: '>=5.8.0'
 
-  '@inthememory/vitest-config@4.1.4':
-    resolution: {integrity: sha512-FUK2mXNUJK8stsNnBOBxL7aIVN4IaTYAhyRadb6lbYVYY2Z10W3CmEVr70JwcyDnUnXFXz20AS5GjLQqftwrRg==, tarball: https://npm.pkg.github.com/download/@inthememory/vitest-config/4.1.4/42e6c3fd130d9da1bf4570aaede8a4a87e9ee9ad}
+  '@inthememory/vitest-config@4.1.5':
+    resolution: {integrity: sha512-RVsEBDBjDGnwpJLo9QmQ2g1NJhODSuUpI3eKoyeresipJf8a+DRUTcgyV0JVOZkisycA8baPd83FC6zpa5T1eA==, tarball: https://npm.pkg.github.com/download/@inthememory/vitest-config/4.1.5/b030090f1790d1a0dcb2f69b82c290f49142cbcc}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       vitest: 4.x || 5.x
@@ -5476,7 +5476,7 @@ snapshots:
     dependencies:
       typescript: 6.0.3
 
-  '@inthememory/vitest-config@4.1.4(vitest@5.1.2)':
+  '@inthememory/vitest-config@4.1.5(vitest@5.1.2)':
     dependencies:
       '@vitest/coverage-v8': 5.1.2(vitest@5.1.2)
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
