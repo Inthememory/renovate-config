@@ -67,6 +67,7 @@ The goal of documentation is to be specific and clear. Write it so a junior
 | Architecture, infrastructure, ADRs | `hivemind/architecture/` | Engineers, by pull request |
 | Data platform: layers, naming, contracts with the app, business rule types, external sharing, staging and production | `hivemind/data-platform/` | Engineers, by pull request |
 | Product language, requirements, product decisions, how solutions, domains and data domains fit | `hivemind/domains/<domain>/`, and `hivemind/domains/README.md` for the overview | Product and engineers, by pull request |
+| A client project specification still being written, with its frozen sources | `hivemind/apps/<project>-spec/`, published on the site under Projects as a draft. What becomes platform truth moves to `hivemind/domains/<domain>/`. See [ADR 0013](../../docs/adr/0013-a-client-project-specification-lives-in-apps-as-a-draft.md) | Product and engineers, by pull request |
 | Engineering standards and principles | `hivemind/standards/`, `hivemind/principles/` | Engineers, by pull request |
 | Generic inbound data contract (what any retailer must send) | `hivemind/data-platform/` | Engineers, by pull request |
 | One retailer: contract annex, mappings, business rule register, runbook, known issues, delivery channel | Indexed in `vusion-intelligence-platform/docs/retailers/README.md`. The file stays next to the code. Mirrored to Confluence `VINTEL`, folder Retailers. | Engineers, in the pull request that changes the code |

@@ -35,6 +35,9 @@ Company standards live as lean documents. They come in two kinds: **principles**
 - **Commit** (`references/git/commit.md`)
   - Match: `git`, `commits`, `commit-messages`
   - Applies: Standard for writing clear, traceable git commits—one purpose per commit, consistent format, no waste.
+- **Pull request** (`references/git/pull-request.md`)
+  - Match: `git`, `pull-requests`, `commit-messages`
+  - Applies: Title a pull request like a commit header, because the squash merge turns it into the commit on main.
 - **Workflow (Trunk Based Development)** (`references/git/workflow.md`)
   - Match: `git`, `branching`, `trunk-based-development`, `pull-requests`
   - Applies: Integrate through a short-lived branch off main: one change, same-day merge when possible, review and green CI before landing, trunk stays releasable.
