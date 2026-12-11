@@ -208,8 +208,8 @@ importers:
         specifier: 1.25.1
         version: 1.25.1(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(prettier@3.10.1)(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)
       '@inthememory/lefthook-config':
-        specifier: 1.14.4
-        version: 1.14.4(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(lefthook@2.3.1)(prettier@3.10.1)
+        specifier: 1.14.5
+        version: 1.14.5(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(lefthook@2.3.1)(prettier@3.10.1)
       '@inthememory/tsconfig':
         specifier: 1.1.4
         version: 1.1.4(typescript@6.0.3)
@@ -695,8 +695,8 @@ packages:
     peerDependencies:
       eslint: '>=9'
 
-  '@inthememory/lefthook-config@1.14.4':
-    resolution: {integrity: sha512-O4Sr10iDy5YYXEkPA8MCGeP3Q01ueRHbbOP99vGlINzCWX+FpvYTwNBWmN0lMOK280AaIjCBA39A26GAQ1VjOA==, tarball: https://npm.pkg.github.com/download/@inthememory/lefthook-config/1.14.4/6940d20bb7d0f4e16237591303d63499492577fa}
+  '@inthememory/lefthook-config@1.14.5':
+    resolution: {integrity: sha512-Vew1o2N8rULMPfKAU1jj5oZGkZoeGjhqViqLzbr7cv7qA+VoN0Nubhmcfdnxz6phGh8ZtOUE1/zi6kupDhmCDQ==, tarball: https://npm.pkg.github.com/download/@inthememory/lefthook-config/1.14.5/568ebffe9482a7384383c1b23cafecd0acc26c66}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       '@commitlint/cli': ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0
@@ -5465,7 +5465,7 @@ snapshots:
     dependencies:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  '@inthememory/lefthook-config@1.14.4(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(lefthook@2.3.1)(prettier@3.10.1)':
+  '@inthememory/lefthook-config@1.14.5(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(lefthook@2.3.1)(prettier@3.10.1)':
     dependencies:
       '@commitlint/cli': 21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3)
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
