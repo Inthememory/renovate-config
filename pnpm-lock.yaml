@@ -211,8 +211,8 @@ importers:
         specifier: 1.14.5
         version: 1.14.5(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(lefthook@2.3.1)(prettier@3.10.1)
       '@inthememory/tsconfig':
-        specifier: 1.1.4
-        version: 1.1.4(typescript@6.0.3)
+        specifier: 1.1.5
+        version: 1.1.5(typescript@6.0.3)
       '@inthememory/vitest-config':
         specifier: 4.1.5
         version: 4.1.5(vitest@5.1.2)
@@ -713,8 +713,8 @@ packages:
       lefthook: ^2.0.0
       prettier: 2.x || 3.x
 
-  '@inthememory/tsconfig@1.1.4':
-    resolution: {integrity: sha512-DrHJO35lW00nwayrK9Vt3sWfy+A80jrEkHDhs7xbRU8fDQCaiM/ac/r4usFH85p90H2HFm01TPdhlSO1IqfV2A==, tarball: https://npm.pkg.github.com/download/@inthememory/tsconfig/1.1.4/62abf40d0f53f48ff9f23f96c5da0be03a0b0c23}
+  '@inthememory/tsconfig@1.1.5':
+    resolution: {integrity: sha512-rHxIj7a/MrsMlj09jiz8I3t+e3XTOlpSQsIsCsPjYjjZYm4cwpiqjEl4RPVustW80iCMjUd8wv9HhWUDFoEfBw==, tarball: https://npm.pkg.github.com/download/@inthememory/tsconfig/1.1.5/5add2309e030cc47b50a5180faeb7bfe87dcd17c}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       typescript: '>=5.8.0'
@@ -5483,7 +5483,7 @@ snapshots:
       lefthook: 2.3.1
       prettier: 3.10.1
 
-  '@inthememory/tsconfig@1.1.4(typescript@6.0.3)':
+  '@inthememory/tsconfig@1.1.5(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
 
