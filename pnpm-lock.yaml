@@ -6,8 +6,8 @@ importers:
   .:
     configDependencies:
       '@inthememory/pnpm-plugin-config':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.15.0
+        version: 1.15.0
     packageManagerDependencies:
       pnpm:
         specifier: 12.28.0
@@ -15,8 +15,8 @@ importers:
 
 packages:
 
-  '@inthememory/pnpm-plugin-config@1.7.0':
-    resolution: {integrity: sha512-OBeQisfZ8a1+MJOqnpLCBbUHsnpbSAE2SSWzwiEvJ0X++wVhbzt7rW56DWABzvFR1Yzii2IMIuy1gJg9MplKqg==, tarball: https://npm.pkg.github.com/download/@inthememory/pnpm-plugin-config/1.7.0/26990e5cb2b696158c78c97d705ff788b0752736}
+  '@inthememory/pnpm-plugin-config@1.15.0':
+    resolution: {integrity: sha512-zZaHtkh+3ybqRPDKoN4K4EFKqNaQWF+OLi/gu5Rw0ku4TK++0RUMmiTUIDuTueZybDKshwo7gcZEUF/eW3aMnw==, tarball: https://npm.pkg.github.com/download/@inthememory/pnpm-plugin-config/1.15.0/87ba278c97a8927d1440637ec7c23fd898d15fcf}
 
   '@pnpm/exe.android-arm64@12.28.0':
     resolution: {integrity: sha512-YGg2VpU/OGotgDmCPBJwIATmwiFJ8WEY1NHgX7dLampNvCbgTTOYV3FY7n39QP+bzcVB9N9yZomtWteKDapacA==}
@@ -113,7 +113,7 @@ packages:
 
 snapshots:
 
-  '@inthememory/pnpm-plugin-config@1.7.0': {}
+  '@inthememory/pnpm-plugin-config@1.15.0': {}
 
   '@pnpm/exe.android-arm64@12.28.0':
     optional: true
