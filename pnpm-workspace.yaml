@@ -3,4 +3,8 @@ allowBuilds:
   dtrace-provider: true
   re2: true
 configDependencies:
-  '@inthememory/pnpm-plugin-config': 1.7.0
+  '@inthememory/pnpm-plugin-config': 1.15.0
+# pnpm ages a config dependency before that package's updateConfig hook runs.
+bootConfig:
+  minimumReleaseAgeExclude:
+    - '@inthememory/pnpm-plugin-config'
