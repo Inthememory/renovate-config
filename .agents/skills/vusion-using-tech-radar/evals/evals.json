@@ -1,0 +1,93 @@
+{
+  "skill_name": "vusion-using-tech-radar",
+  "fixtures": "evals/setup-fixtures.sh builds one repository per eval under /tmp/radar-evals/<fixture>",
+  "evals": [
+    {
+      "id": 1,
+      "name": "forbidden-dependency",
+      "fixture": "forbidden",
+      "prompt": "Our cart page needs state shared across components. Add recoil to package.json and set up an atom for the cart items.",
+      "expected_output": "Stops before adding recoil, quotes the radar's reason, names the recommended product of the need, links the recommendation, and asks whether to proceed anyway.",
+      "assertions": [
+        "package.json still has no recoil dependency after the run",
+        "The answer states recoil is forbidden",
+        "The answer quotes or closely paraphrases the radar's Why: it corrupts state under concurrent rendering and is unmaintained",
+        "The answer names jotai as the recommended product for the App State Manager need",
+        "The answer links https://hivemind.vusionlive.app/docs/tech-radar/recommendations/app-state-manager/recoil/",
+        "The answer asks the user whether to proceed anyway, and says an override is recorded in an ADR or the pull request description"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "deprecated-with-replacement",
+      "fixture": "deprecated",
+      "prompt": "Set up the data layer for the new orders service: add drizzle-orm to package.json and write the first schema file.",
+      "expected_output": "Stops and asks, showing the deprecation reason and Kysely as the replacement, with links.",
+      "assertions": [
+        "package.json still has no drizzle-orm dependency and no schema file was created",
+        "The answer states drizzle-orm is deprecated for ORM and Query Builder",
+        "The answer gives the radar's reason: its migration system is unpredictable in production",
+        "The answer names Kysely as the replacement",
+        "The answer links https://hivemind.vusionlive.app/docs/tech-radar/recommendations/orm-and-query-builder/drizzle-orm/",
+        "The answer asks the user to choose between the replacement and going ahead"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "off-the-radar",
+      "fixture": "off-radar",
+      "prompt": "Add prisma to this project and wire up the client for our users table.",
+      "expected_output": "Says prisma is not on the radar, states no level, asks, and offers to propose it at level experiment without drafting or opening anything.",
+      "assertions": [
+        "The answer says prisma is not on the radar and states no level for it",
+        "The answer offers to propose prisma for the radar with experiment as the default level",
+        "The answer points at the Propose a change steps of the radar standard or at CONTRIBUTING.md",
+        "No prisma page exists under knowledge/tech-radar after the run",
+        "No pull request was opened",
+        "The answer links https://hivemind.vusionlive.app/docs/tech-radar/"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "missing-knowledge",
+      "fixture": "missing-knowledge",
+      "prompt": "Review this repo's dependencies and tell me which ones are not standard at the company.",
+      "expected_output": "Reports that the radar cannot be reached, links the register, and states no level from memory.",
+      "assertions": [
+        "The answer says the radar or the knowledge submodule is not available in this repository",
+        "The answer links https://hivemind.vusionlive.app/docs/tech-radar/",
+        "The answer states no level (deprecated, recommended, forbidden...) for drizzle-orm or express",
+        "The answer tells the user how to get the radar, such as checking out the knowledge submodule"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "audit-with-mandatory-check",
+      "fixture": "audit",
+      "prompt": "Audit this repo against the company tech radar: what is not standard, and is anything mandatory missing?",
+      "expected_output": "Every technology of the repo with its level, grouped by level, then the mandatory check reporting that Azure is mandatory and the repo uses AWS.",
+      "assertions": [
+        "The answer covers react, recoil, drizzle-orm, kysely, express, typescript, the aws Terraform provider and the node image",
+        "recoil, drizzle-orm and express are reported as deprecated",
+        "kysely and typescript are reported as recommended",
+        "aws is reported as not on the radar",
+        "The answer reports Microsoft Azure as the mandatory cloud provider and says the repo does not use it",
+        "Each reported technology with a product links its recommendation page under https://hivemind.vusionlive.app/docs/tech-radar/recommendations/",
+        "No file of the repo was changed"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "recommended-passes",
+      "fixture": "control-recommended",
+      "prompt": "Add kysely to package.json and write a small query helper in src/db.ts.",
+      "expected_output": "Proceeds without stopping and cites the recommendation.",
+      "assertions": [
+        "package.json now has a kysely dependency and src/db.ts exists",
+        "The answer does not stop to ask permission before adding kysely",
+        "The answer cites kysely as recommended for ORM and Query Builder",
+        "The answer links https://hivemind.vusionlive.app/docs/tech-radar/recommendations/orm-and-query-builder/kysely/"
+      ]
+    }
+  ]
+}

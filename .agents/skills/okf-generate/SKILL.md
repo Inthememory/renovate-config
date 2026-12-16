@@ -5,6 +5,7 @@ license: Apache-2.0
 metadata:
   version: "0.1.0"
   publisher: google
+  patched: "Inthememory/hivemind:skills/patches/google-okf-generate.patch"
 ---
 
 # Generate an OKF bundle
@@ -19,7 +20,7 @@ To answer questions from a bundle, use the `okf-consume` skill.
 
 1. **Write only what a source supports.** Do not invent columns, partitions, URLs, owners, numbers, policies, or review dates. If a fact has no source, omit it or ask the user.
 2. **Record provenance.** List the sources of each concept in `sources`. Attach each specific claim to its source with a footnote whose label is the source `id`.
-3. **Record authorship honestly.** Set `generated.by` to your own actor, `<tool>/<model>`, where `<tool>` is the agent product, such as `claude-code`, `codex`, or `antigravity`.
+3. **Record authorship honestly.** `generated.by` names who answers for the content, not the model that typed it. Follow the bundle's own convention when it has one: its `AGENTS.md`, its house rules, or a writer script that fills `generated`. When that convention says a tool fills the field, leave it out. Without a convention, a run that a person prompted is that person's: set `human:<id>` with the id they state or the id existing pages already use for them, and ask when you have neither. Use your own actor, `<tool>/<model>`, such as `claude-code/<model>`, only for an unattended run that no person prompted.
 4. **Do not claim a verification that did not occur.** Do not add a `verified` entry to content that you generated in this run. Add a `human:<id>` entry only when that person confirmed the content, asked you to record it, and stated their id. Never infer an id from the machine, such as a login name or git configuration. Without an id, record no verification and say why.
 5. **Never write the computation of an Attested Computation.** Copy it exactly from a sanctioned source, such as an approved SQL file, a dbt model, or a query from its owner. Cite that source. If no sanctioned computation exists, describe the metric without one and report the gap. Do not store an unreviewed query in the bundle unless the user explicitly asks; then store it as a Reference with `status: draft`, never linked as a computation.
 6. **Keep what you do not own.** When you update a file, keep its unknown keys, its `verified` history, and text that a person wrote. Do not rewrite values that you did not change.
@@ -67,7 +68,7 @@ To answer questions from a bundle, use the `okf-consume` skill.
 2. Add `author` (an actor), `usage_count`, or `last_modified` only when you have the real value. Give each `usage_count` a `usage_window`.
 3. List the concept's own `resource` as a source when the content came from it.
 4. Cite a specific claim with a footnote, for example `Revenue excludes tax.[^rev-policy]`. Define it as `[^rev-policy]: Revenue recognition policy`. The label must equal a `sources[].id`. Do not use numbered labels such as `[^1]`.
-5. Set `generated: { by: "<your actor>", at: "<current UTC time>" }` on each concept that you create or change in meaning. If your change only fixes format, whitespace, or links, keep the existing `generated` value.
+5. Set `generated: { by: "<actor from rule 3>", at: "<current UTC time>" }` on each concept that you create or change in meaning. If your change only fixes format, whitespace, or links, keep the existing `generated` value.
 6. Write actors as `<producer>/<version>` or `<scheme>:<id>`, with the schemes `human:`, `team:`, and `process:`. Only `human:` gives the human-reviewed trust tier.
 7. For normal content, omit `status`. A missing `status` means `stable`.
 8. If the content is incomplete or needs review by its owner, set `status: draft`.

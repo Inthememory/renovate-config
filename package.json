@@ -41,7 +41,7 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@inthememory/agent-config": "2.2.1",
+    "@inthememory/agent-config": "2.3.0",
     "@inthememory/commitlint-config": "1.33.7",
     "@inthememory/eslint-config": "1.25.3",
     "@inthememory/lefthook-config": "1.14.5",

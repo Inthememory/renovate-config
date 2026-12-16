@@ -89,9 +89,7 @@ skills-npm.config.ts               points at @inthememory/agent-config
 
 | Error | Why it’s a problem | Prefer |
 | ----- | ------------------ | ------ |
-| **Copying skill files into the repository** | The copy drifts and has no version | `prepare:skills-sync` |
 | **Editing the `knowledge/` submodule** | It is a pin. The change is not reviewed in hivemind | A pull request on hivemind, then move the pin |
-| **Skipping `prepare`** | `.agents/skills/` stays empty | `pnpm install`, then `ls .agents/skills` |
 
 ## More information
 

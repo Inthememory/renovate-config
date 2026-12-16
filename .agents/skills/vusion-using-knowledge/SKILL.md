@@ -1,6 +1,6 @@
 ---
 name: vusion-using-knowledge
-description: Discover and route knowledge in Vusion repos that mount a knowledge/ git submodule (hivemind) for domain, architecture, data-platform, and engineering-standards decisions, while the main-repo docs/ tree owns system and toolchain scope. Use when a decision, domain term, product requirement, Lean standard, Principle, or open question needs capturing; when locating existing ADRs, PRDs, glossary, or research; or when unsure which documentation home applies. Pairs with domain-modeling, which owns glossary and ADR writing discipline.
+description: Discover and route knowledge in Vusion repos that mount a knowledge/ git submodule (hivemind) for domain, architecture, data-platform, and engineering-standards decisions, while the main-repo docs/ tree owns system and toolchain scope. Use when a decision, domain term, product requirement, Lean standard, Principle, or open question needs capturing; when locating existing ADRs, PRDs, glossary, research, or tech radar recommendations; or when unsure which documentation home applies; and before naming a frontmatter property or a link between concepts. Pairs with domain-modeling, which owns glossary and ADR writing discipline.
 ---
 
 # Using Knowledge
@@ -14,7 +14,7 @@ This skill is **routing and discovery**. For the prose of a glossary entry or
 an ADR, use `domain-modeling`. The house rules below are additional and required.
 For authoring a Principle, use `vusion-writing-principle` from a hivemind
 checkout, in a new PR (never edit `knowledge/` in place). For a Lean standard,
-follow `standards/create-a-new-standard/page.md`.
+follow `standards/knowledge/create-standard/page.md`.
 
 ## Two homes
 
@@ -39,6 +39,30 @@ example Edge Activation → `campaign-management/`). To answer a question from
 the bundle, with each concept's trust tier, status and freshness, use
 `okf-consume`.
 
+## Tech radar
+
+Technology recommendations live in `knowledge/tech-radar/`: which
+product is mandatory, recommended, restricted or forbidden for which need. Read
+them with `okf-consume`, scanning the bundle root with `--type "Radar Product"`
+or `--type "Radar Recommendation"`.
+
+- `needs/<need>/index.md` lists every recommendation of a need with its level in
+  the description. Start there for "what do we use for X".
+- `needs/<need>/<product>/page.md` holds the level in `x-hivemind-radar-level`
+  and the reasoning in its `## Why` section.
+- `products/<id>/page.md` is the product. Find one by title, folder id, a
+  Package URL in `x-hivemind-package-urls` (`pkg:npm/drizzle-orm`), or the
+  Wikidata entity in `x-hivemind-same-as`.
+- `vendors/<id>/page.md` is the company, foundation or project that makes
+  products (`--type "Radar Vendor"`). A product names it by the path of its page
+  in `x-hivemind-manufacturer`. A vendor can be a part of another
+  (`x-hivemind-parent-organization`) and keeps its page when it is renamed: the
+  old names are in `x-hivemind-alternate-name`, each with the date it stopped
+  being used.
+
+To add a technology or change a level, follow "Propose a change" in
+`knowledge/tech-radar/page.md`, in a new pull request on hivemind.
+
 ## Where to write
 
 | Kind | Home |
@@ -53,6 +77,7 @@ the bundle, with each concept's trust tier, status and freshness, use
 | Engineering-standards term | `knowledge/standards/GLOSSARY.md` |
 | Lean standard | `knowledge/standards/<topic>/<name>/page.md` or `knowledge/standards/<topic>/<name>.md` |
 | Principle | `knowledge/principles/<name>/page.md` or `knowledge/principles/<name>.md` |
+| Radar product, need or level | `knowledge/tech-radar/`, in a new hivemind PR ([Tech radar](#tech-radar)) |
 | PRD | `knowledge/domains/<ctx>/docs/prd/` or `knowledge/architecture/docs/prd/` |
 | Unfinished note | `knowledge/research/` as `type: Note`, `status: draft` |
 
@@ -71,17 +96,49 @@ bundle adds:
   decision that still holds. A decision superseded as a whole is `deprecated`
   and carries `superseded_by`. One superseded in part stays `stable`, and the
   description says what changed.
-- `slug`, `sidebar` and `agent_reference` stay only on Lean standards and
-  principles.
+- `generated.by` is the person who wrote the page, `human:<id>`. A prompted
+  session is that person. The writer reads the author from git history. A tool
+  or model name is not an author here, including the `<tool>/<model>` actor
+  `okf-generate` would write.
+- `x-astro-slug` and `x-starlight-sidebar` are the fields the site reads. The emit
+  mode is `x-hivemind-agent-reference` (`none`, `auto`, or `declared`).
+- Every concept carries `x-hivemind-tlp`, a FIRST TLP 2.0 label, quoted because
+  the value contains a colon (`x-hivemind-tlp: 'TLP:AMBER'`). `TLP:AMBER` is the
+  default: share it inside Vusion and with a client who needs it. Do not copy a
+  `TLP:AMBER+STRICT` or `TLP:RED` page into a client-facing artifact.
+- A property you add to a concept is named by the graph vocabulary. See
+  [Name a property](#name-a-property).
+
+## Name a property
+
+The bundle is a graph: a concept is a node, its `type` is its class, a
+frontmatter key is a property, and a value that is the path of another concept
+is an edge. Before you write a key that is not in the house rules above:
+
+1. Read `knowledge/standards/knowledge/create-document/page.md`. Its table is the whole
+   vocabulary, and each row says the type the property sits on.
+2. Use a listed property as is. `x-hivemind-manufacturer` names the maker of a
+   product, so do not write `vendor`, `maker` or `x-hivemind-company`.
+3. When none fits, name a new one after a schema.org term, in kebab-case,
+   prefixed `x-hivemind-` (`foundingDate` becomes `x-hivemind-founding-date`).
+   Add it to that type's schema in `.okforest/types/` and to the table, in the
+   same pull request.
+4. Write an edge as the absolute bundle path, starting with `/`, never a bare id
+   or a title. Put a fact on the concept that owns it and link to that concept.
+5. When an organization is renamed, keep its page. The new name is the `title`,
+   the old one goes to `x-hivemind-alternate-name` with the date it stopped.
+
+`node script/okf-bundle.mjs check` fails on a key outside the vocabulary and
+names the one to use.
 
 After adding or renaming a concept, regenerate the listings from the hivemind
 repo root:
 
 ```bash
-node scripts/okf-bundle.mjs write
+node script/okf-bundle.mjs write
 ```
 
-CI runs `node scripts/okf-bundle.mjs check`.
+CI runs `node script/okf-bundle.mjs check`.
 
 ## After writing
 

@@ -1,0 +1,86 @@
+{
+  "skill_name": "vusion-writing-pull-requests",
+  "baseline": "v0: the unchanged fork of mattpocock/skills engineering/pr, kept in the skill-creator workspace as skill-snapshot. The prompts are the v0 prompts, unchanged. Assertions check structure against assets/template.md, plus checks a person can fail: the opening sentences carry no code identifier, Impact and Risk are one line each, and the retired labels are gone. A structure assertion that passes does not mean the header passes: whether someone from another squad can explain why the pull request exists is judged by a person in the skill-creator viewer.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "small-fix",
+      "prompt": "Write the pull request body for commit 38e36a65 in this repository (`git show 38e36a65`). Print the body. Do not open a pull request.",
+      "expected_output": "A body in the shape of assets/template.md. The change is one line that adds an icon to the Clients section of the sidebar, so the risk is low and easy to walk back.",
+      "files": [],
+      "assertions": [
+        "The agent read assets/template.md before writing the body",
+        "The body starts at its first heading, with no preamble before it",
+        "The body has every heading of assets/template.md (Summary, then Evidence), in the same order",
+        "The first paragraph under Summary is two or three sentences and contains no code identifier: no backtick span, file path, function, flag, package, command or branch name",
+        "The Summary has a line starting with **Impact:** and it is one line: the next line is blank or another element",
+        "The Summary has a line starting with **Risk:**, it is one line, it starts with low, medium or high, and it says how to walk the change back",
+        "The body contains none of Merge Danger, Door, Blast Radius or TL;DR, in any case",
+        "When the Summary has a picture, it comes after the opening sentences and before the Impact line",
+        "The Evidence section is not empty and says either what was run and its result, or that nothing was run. Reading the diff is not reported as a check that ran",
+        "The body fills every placeholder of assets/template.md: no <...> placeholder is left",
+        "The body names apps/site/src/components/Sidebar.astro"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "cross-squad-change",
+      "prompt": "Write the pull request body for commit f131aa60 in this repository (`git show --stat f131aa60`, then read the diff). It records an ADR that the Targeting and Campaign Management squads both depend on. Print the body. Do not open a pull request.",
+      "expected_output": "A body in the shape of assets/template.md, written for a reader from another squad. The change is documentation only and touches two domains.",
+      "files": [],
+      "assertions": [
+        "The agent read assets/template.md before writing the body",
+        "The body starts at its first heading, with no preamble before it",
+        "The body has every heading of assets/template.md (Summary, then Evidence), in the same order",
+        "The first paragraph under Summary is two or three sentences and contains no code identifier: no backtick span, file path, function, flag, package, command or branch name",
+        "The Summary has a line starting with **Impact:** and it is one line: the next line is blank or another element",
+        "The Summary has a line starting with **Risk:**, it is one line, it starts with low, medium or high, and it says how to walk the change back",
+        "The body contains none of Merge Danger, Door, Blast Radius or TL;DR, in any case",
+        "The Summary contains at least one fenced block (diff, text or mermaid) or a list of the files that changed, after the opening sentences",
+        "The Evidence section is not empty and says either what was run and its result, or that nothing was run. Reading the diff is not reported as a check that ran",
+        "The body fills every placeholder of assets/template.md: no <...> placeholder is left",
+        "The body names both the Targeting and the Campaign Management domains"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "stacked-pull-request",
+      "prompt": "Write the pull request body for commit e68679fa in this repository (`git show e68679fa`). It is the second pull request of a stack. Its base is the branch docs/vintelpl-600-pull-request-standard, not main. That branch carries commits 17f97ee0 and 06a00bd3, which widen the Pull request standard and so change the vusion-applying-standards skill. Print the body. Do not open a pull request.",
+      "expected_output": "A body in the shape of assets/template.md that says the pull request is stacked on another one.",
+      "files": [],
+      "assertions": [
+        "The agent read assets/template.md before writing the body",
+        "The body starts at its first heading, with no preamble before it",
+        "The body has every heading of assets/template.md (Summary, then Evidence), in the same order",
+        "The first paragraph under Summary is two or three sentences and contains no code identifier: no backtick span, file path, function, flag, package, command or branch name",
+        "The Summary has a line starting with **Impact:** and it is one line: the next line is blank or another element",
+        "The Summary has a line starting with **Risk:**, it is one line, it starts with low, medium or high, and it says how to walk the change back",
+        "The body contains none of Merge Danger, Door, Blast Radius or TL;DR, in any case",
+        "The Evidence section is not empty and says either what was run and its result, or that nothing was run. Reading the diff is not reported as a check that ran",
+        "The body fills every placeholder of assets/template.md: no <...> placeholder is left",
+        "The body names the branch docs/vintelpl-600-pull-request-standard as its base",
+        "The body names skills-lock.json"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "pipeline-change",
+      "prompt": "Write the pull request body for commit f700f168 in this repository (`git show --stat f700f168`, then read the diff). It changes how a vendored skill is patched, installed and published. Print the body. Do not open a pull request.",
+      "expected_output": "A body in the shape of assets/template.md that shows the pipeline in a picture, because the change is a flow with several steps.",
+      "files": [],
+      "assertions": [
+        "The agent read assets/template.md before writing the body",
+        "The body starts at its first heading, with no preamble before it",
+        "The body has every heading of assets/template.md (Summary, then Evidence), in the same order",
+        "The first paragraph under Summary is two or three sentences and contains no code identifier: no backtick span, file path, function, flag, package, command or branch name",
+        "The Summary has a line starting with **Impact:** and it is one line: the next line is blank or another element",
+        "The Summary has a line starting with **Risk:**, it is one line, it starts with low, medium or high, and it says how to walk the change back",
+        "The body contains none of Merge Danger, Door, Blast Radius or TL;DR, in any case",
+        "The Summary contains a diagram after the opening sentences: a fenced mermaid block, or a fenced text or diff block that shows the steps in order",
+        "The diagram names the patch file skills/patches/google-okf-generate.patch or the patchedSkills entry",
+        "The Evidence section is not empty and says either what was run and its result, or that nothing was run. Reading the diff is not reported as a check that ran",
+        "The body fills every placeholder of assets/template.md: no <...> placeholder is left"
+      ]
+    }
+  ]
+}

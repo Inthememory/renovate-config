@@ -6,7 +6,7 @@ Compared to other languages, JavaScript does not have one explicit style guide. 
 
 This standard describes and enforces the company conventions and avoids implicit rules as much as possible.
 
-This page covers **structural style** (imports, exports, casing, enums, const namespaces, generics, `undefined` over `null`) and the **language rules** (variables, functions, equality, control flow, errors, comments, disallowed features). The **type-safety mechanics** (`readonly`, no `any`/`as`, `as const`/`satisfies`, no explicit return types) live in [Typing](../typescript/typing/index.md), which applies [type system discipline](../principles/type-system-discipline.md).
+This page covers **structural style** (imports, exports, casing, enums, const namespaces, generics, `undefined` over `null`) and the **language rules** (variables, functions, equality, control flow, errors, comments, disallowed features). The **type-safety mechanics** (`readonly`, no `any`/`as`, `as const`/`satisfies`, no explicit return types) live in [Typing](../typescript/typing/index.md), which applies [type system discipline](../principles/type-system-discipline.md). Identifier names and acronym spelling live in [*Choose the right name*](./naming.md).
 
 **Requirements**
 
@@ -746,7 +746,7 @@ Bad: for...in also walks the prototype chain
 
 ### Errors
 
-Throw only `Error` instances. Reject a promise with an `Error`. A caught value is `unknown`: narrow it before use. Keep a `try` block to the statements that can throw.
+Throw only `Error` instances. Reject a promise with an `Error`. A caught value is `unknown`: narrow it before use. Keep a `try` block to the statements that can throw, so a failure points at its statement.
 
 <!-- eslint-skip -->
 
@@ -860,10 +860,6 @@ Expected error
 | Non-standard or proposal syntax | Can change or disappear | Syntax in the current ECMA-262 |
 
 ## Errors to avoid
-
-- **Acronym spelling** — follow the dedicated standard: [*Choose the right name*](./naming.md).
-- **Catch-all `try`** — a large `try` hides which statement failed. Wrap only the statements that can throw.
-- **Empty `catch`** — the error disappears. Handle it, or rethrow with `cause`.
 
 ## More information
 

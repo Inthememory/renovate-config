@@ -199,8 +199,8 @@ importers:
         specifier: 21.3.0
         version: 21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3)
       '@inthememory/agent-config':
-        specifier: 2.2.1
-        version: 2.2.1
+        specifier: 2.3.0
+        version: 2.3.0
       '@inthememory/commitlint-config':
         specifier: 1.33.7
         version: 1.33.7(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))
@@ -672,8 +672,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@inthememory/agent-config@2.2.1':
-    resolution: {integrity: sha512-NPfQVozbx6V95CYu/8GSS4pbvVGlx8PavIV3NbVjuuBO9qHZYr3RQ/Ngm8rnfiIY/pVOfbn3udIeFKQLEKMaGg==, tarball: https://npm.pkg.github.com/download/@inthememory/agent-config/2.2.1/1e1074f11d8cbdfe57d9b4e2ad56e26beab219b5}
+  '@inthememory/agent-config@2.3.0':
+    resolution: {integrity: sha512-GnrVafSbwqowzhlG/Hw4fjI9LU07bIRVMcPzqXGVhOlXMZK7CFyrj+IGmvgNr3Q0idKfJNcyVji8mEIQ8q42qA==, tarball: https://npm.pkg.github.com/download/@inthememory/agent-config/2.3.0/d4267ba702d3e87342af9be7fa400f4db15b6d2c}
     engines: {node: '>=20.0.0'}
     hasBin: true
 
@@ -5426,7 +5426,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@inthememory/agent-config@2.2.1': {}
+  '@inthememory/agent-config@2.3.0': {}
 
   '@inthememory/commitlint-config@1.33.7(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@6.0.3))':
     dependencies:

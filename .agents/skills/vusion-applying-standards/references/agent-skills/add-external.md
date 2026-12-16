@@ -49,11 +49,11 @@ Run the following command to copy the skill and pin its commit SHA in `skills/sk
   - `{{source}}` is the repository (ex: `github:anthropics/skills`).
   - `{{skill-name}}` is the skill (ex: `skill-creator`).
 
-  Then prefix the key in `skills/skills.json` with the vendor and run `pnpm skills:install` (ex: `skill-creator` becomes `anthropics-skill-creator`). The vendor is the lowercased publisher (the GitHub organisation, or the `publisher` of the skill). Skip the prefix for `mattpocock/skills`. The prefix only names the folder in `skills/vendor/`. The `name` in `SKILL.md` is unchanged, so agents still call the skill `skill-creator`.
+  Then prefix the key in `skills/skills.json` with the vendor and run `pnpm skills:install` (ex: `skill-creator` becomes `anthropics-skill-creator`). The vendor is the lowercased publisher (the GitHub organisation, or the `publisher` of the skill). Skip the prefix for `mattpocock/skills`. Two publishers can ship the same skill name, and the prefix shows who owns the folder. The prefix only names the folder in `skills/vendor/`. The `name` in `SKILL.md` is unchanged, so agents still call the skill `skill-creator`.
 
 ### Review the pin. Never edit the copy.
 
-The pin is `skills/skills.json`. The copy is `skills/vendor/`. Do not edit that copy. Refresh it later with `pnpm skills:update`, and rule the five gates on that diff before merging.
+The pin is `skills/skills.json`. The copy is `skills/vendor/`. Do not edit that copy. To change a skill, patch it as `skills/README.md` describes. Refresh it later with `pnpm skills:update`, and rule the five gates on that diff before merging.
 
 ### Audit the skill
 
@@ -82,7 +82,7 @@ Run this only after every gate is PASS:
 
 ### One short-lived pull request
 
-Branch from current `main` ([Workflow](../git/workflow.md)). Use a conventional commit ([Commit](../git/commit.md)). Write the body with the `pr` skill. Merge after review and green CI.
+Branch from current `main` ([Workflow](../git/workflow.md)). Use a conventional commit ([Commit](../git/commit.md)). Write the body with the `vusion-writing-pull-requests` skill. Merge after review and green CI.
 
 ## Reference example
 
@@ -91,15 +91,6 @@ skills.json  ──►  skills/vendor/{{vendor}}-{{skill-name}}/  ──►  fiv
 ```
 
 ## Errors to avoid
-
-| Error | Why it’s a problem | Prefer |
-| ----- | ------------------ | ------ |
-| **Vendoring a skill that failed the audit** | A malicious or overlapping skill reaches every repository | Reject it, or write our own |
-| **Installing a skill directly from the network** | It is unreviewed, and it adds to every agent's load | Vendor it here, then install the package |
-| **A new skill when a trusted one exists** | A second copy drifts | Pin the external skill |
-| **Editing `skills/vendor/`** | The next update overwrites it | Change the pin, then `pnpm skills:update` |
-| **A vendored skill without its vendor prefix** | Two publishers can ship the same skill name, and the folder hides who owns it | Key it `{{vendor}}-{{skill-name}}` in `skills.json` (not for `mattpocock/skills`) |
-| **Copying the files by hand** | The pin and the copy disagree | `pnpm skills:add` |
 
 ## More information
 

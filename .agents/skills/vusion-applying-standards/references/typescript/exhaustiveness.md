@@ -50,8 +50,6 @@ function price(item: CartItem) {
 
 | Error | Why it's a problem | Prefer |
 | ----- | ------------------ | ------ |
-| `switch` on a union with no `default` | New member falls through silently | `satisfies never` default |
-| `default` that returns a fallback | Hides the missing case | Throw with a `satisfies never` guard |
 | `as never` in the default | Casts past the check instead of proving it | `satisfies never` |
 
 ## More information
