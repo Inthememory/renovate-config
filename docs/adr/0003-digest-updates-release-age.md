@@ -1,5 +1,7 @@
 # Digest updates skip minimum release age
 
+Amended by [ADR 0006](0006-minimum-release-age-7-days.md): the waits quoted below are now 7 days.
+
 `minimumReleaseAge` holds a branch on `renovate/stability-days` until its release timestamp is old enough. A digest update (a pinned GitHub Action such as `actions/setup-node`, or a pinned Docker image) moves a pin to a new commit or image digest. It is not a release, so it carries no release timestamp. With the default `minimumReleaseAgeBehaviour` of `timestamp-required`, that check stays pending, so the PR never goes green and automerge never finishes. `vusionlive#15743` waited on it from 2026-11-23.
 
 We set `minimumReleaseAge` to `null` for `matchUpdateTypes: ["digest", "pinDigest"]` in the security preset. Version bumps still wait two days, and major bumps still wait seven. Vulnerability alerts and first-party packages were already exempt.

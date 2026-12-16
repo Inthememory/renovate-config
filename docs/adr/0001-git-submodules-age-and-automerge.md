@@ -1,5 +1,7 @@
 # Git-submodule age bypass and trusted automerge
 
+Amended by [ADR 0006](0006-minimum-release-age-7-days.md): the waits quoted below are now 7 days.
+
 `minimumReleaseAge` is meant for published package versions. Git-submodules track commit digests on a default branch, so on a busy first-party repo the newest SHA is almost never old enough and Renovate parks the update under Pending Status Checks forever.
 
 We bypass the age gate for every `git-submodules` update so PRs open promptly, and automerge only digests whose `sourceUrl` is `https://github.com/Inthememory/**`. Third-party submodule PRs stay review-gated; consuming-repo CI remains the merge gate.

@@ -1,5 +1,7 @@
 # Lock file maintenance skips minimum release age
 
+Amended by [ADR 0006](0006-minimum-release-age-7-days.md): the waits quoted below are now 7 days.
+
 `minimumReleaseAge` holds a branch on `renovate/stability-days` until its release timestamp is old enough. Lock file maintenance is not a release: the package manager rewrites the lock file, and the branch has no `releaseTimestamp`. With the default `minimumReleaseAgeBehaviour` of `timestamp-required`, that check stays pending, so the maintenance PR never goes green and automerge never finishes.
 
 We set `lockFileMaintenance.minimumReleaseAge` to `null`. Direct version bumps still wait two days, and major bumps still wait seven. Vulnerability alerts and first-party packages were already exempt.
