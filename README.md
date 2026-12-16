@@ -18,7 +18,7 @@
   - When project is following semantic-versioning and well maintained
   - When a git submodule points at github.com/Inthememory/* (digest PRs automerge once CI is green)
   - When a Project-config package (npm published from github.com/Inthememory/project-config) updates major, minor, or patch (one PR per package once CI is green)
-- ⏳ A third-party release is proposed only once it is 7 days old, the same age as the pnpm plugin ([Maintain dependencies](https://github.com/Inthememory/hivemind/blob/main/standards/productivity/maintain-dependencies/page.md))
+- ⏳ A third-party release is proposed only once it is 7 days old ([Maintain dependencies](https://github.com/Inthememory/hivemind/blob/main/standards/productivity/maintain-dependencies/page.md), [ADR 0006](docs/adr/0006-minimum-release-age-7-days.md)). The pnpm plugin must use the same age
   - An ordinary security update waits 7 days too
   - A release published by Inthememory or Vusion skips the wait
   - A security update for an advisory rated critical skips the wait; the pull request names the advisory

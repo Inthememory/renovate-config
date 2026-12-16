@@ -9,7 +9,7 @@
     "packageRules": [
       {
         "description": "Take a security update before 7 days when the advisory itself rates it critical. The fix is identified, so waiting protects nothing. The pull request body names the advisory (GHSA or CVE) and its severity. An ordinary security update keeps the 7 days.",
-        "matchJsonata": ["$uppercase(vulnerabilitySeverity) = 'CRITICAL'"],
+        "matchJsonata": ["vulnerabilitySeverity = 'CRITICAL'"],
         "internalChecksFilter": "none",
         "statusCheckWhen": {
           "minimumReleaseAge": "never"
