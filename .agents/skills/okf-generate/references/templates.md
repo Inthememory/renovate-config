@@ -11,7 +11,7 @@ title: <Display name>
 description: <One sentence that states what one row represents.>
 resource: https://console.cloud.google.com/bigquery?p=<project>&d=<dataset>&t=<table>
 tags: [<tag>, <tag>]
-generated: { by: "<tool>/<model>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
+generated: { by: "<actor>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
 sources:
   - id: <table-schema>
     resource: https://console.cloud.google.com/bigquery?p=<project>&d=<dataset>&t=<table>
@@ -43,7 +43,7 @@ type: Metric
 title: <Metric name>
 description: <One sentence that defines the metric.>
 tags: [<tag>]
-generated: { by: "<tool>/<model>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
+generated: { by: "<actor>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
 sources:
   - id: <policy>
     resource: /policies/<policy>.md
@@ -78,7 +78,7 @@ executor:
 attester:
   resource: /references/attesters/<sql-equality>.py
 stale_after: "<YYYY-MM-DD at the end of the review cycle>"
-generated: { by: "<tool>/<model>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
+generated: { by: "<actor>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
 sources:
   - id: <sanctioned-source>
     resource: <URL or /path of the approved query, model, or policy>
@@ -109,7 +109,7 @@ title: <Old name>
 description: <One sentence that says the concept is retired and what replaces it.>
 status: deprecated
 superseded_by: /metrics/<replacement>.md
-generated: { by: "<tool>/<model>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
+generated: { by: "<actor>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
 ---
 
 This concept is retired. Use [<replacement title>](<replacement>.md). <The reason for the change.>
@@ -123,7 +123,7 @@ type: Playbook
 title: "<Task>: <situation>"
 description: <One sentence that states when to use this playbook.>
 tags: [<tag>]
-generated: { by: "<tool>/<model>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
+generated: { by: "<actor>", at: "<YYYY-MM-DDTHH:MM:SSZ>" }
 ---
 
 # Trigger

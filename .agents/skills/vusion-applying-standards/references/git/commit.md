@@ -70,13 +70,7 @@ Uses in-memory store for now; can be swapped for Redis later.
 
 | Error | Why it’s a problem | Prefer |
 | ----- | ------------------ | ------ |
-| **"fix" or "fixed" or "fixes"** | Vague. Fix what? | `fix(scope): describe the bug or behavior` |
-| **"WIP", "wip", "asdf", "temp"** | No information, creates noise | Don’t commit until the change has one clear purpose; then write a real message. |
-| **Several unrelated changes in one commit** | Hard to revert, review, or understand | Split into one logical change per commit. |
-| **Subject line > 72 chars** | Gets cut off in UIs and logs | Short subject; put details in the body. |
 | **Past tense ("Added feature")** | Inconsistent with imperative style used in most tools | Imperative: "Add feature" not "Added feature". |
-| **Commit that breaks build/tests** | Defect passed to the next step (CI, teammates) | Only commit when it builds and tests pass. |
-| **No type, wrong type, or unclear scope** | Git history becomes harder to read and understand | Conventional commits are required; use a valid `type`, and add `scope` when it helps readability. |
 
 ## More information
 

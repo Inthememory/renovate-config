@@ -73,7 +73,7 @@ Draft and test the skill
 
 ### One short-lived pull request
 
-Branch from current `main` ([Workflow](../git/workflow.md)). Use a conventional commit ([Commit](../git/commit.md)). Write the body with the `pr` skill. Merge after review and green CI. Other repositories receive a `stable/` skill only after [Publish agent-config](./publish.md).
+Branch from current `main` ([Workflow](../git/workflow.md)). Use a conventional commit ([Commit](../git/commit.md)). Write the body with the `vusion-writing-pull-requests` skill. Merge after review and green CI. Other repositories receive a `stable/` skill only after [Publish agent-config](./publish.md).
 
 ## Reference example
 
@@ -100,9 +100,6 @@ Check the ADR against the template, then report each finding with the line it co
 | ----- | ------------------ | ------ |
 | **Writing it in another repository's `knowledge/` submodule** | The change is unreviewed and lost on the next bump | Clone hivemind and open a pull request |
 | **No `vusion-` prefix, or an unquoted `EXPERIMENTAL:` description** | Confused with vendored skills; the colon breaks the YAML | `vusion-` plus the verb, and a quoted description |
-| **A gerund on a skill only the human starts** | The name reads as an action the agent should fire | An imperative, and `disable-model-invocation: true` |
-| **Starting in `stable/`** | An unproven skill reaches every repository | Experiment in `experimental/` first |
-| **Expecting `.agents/skills/` to contain an experimental skill** | That folder is not published | Promote it to `stable/` first |
 
 ## More information
 

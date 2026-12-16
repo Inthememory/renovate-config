@@ -34,12 +34,6 @@ main ──► Friday release (or Actions → Release → next)
 
 ## Errors to avoid
 
-| Error | Why it’s a problem | Prefer |
-| ----- | ------------------ | ------ |
-| **Expecting the skill to be live on merge** | Experimental is never published, and stable waits for a release | Wait for Friday, or start `next` |
-| **Copying skill files into a repository** | The copy drifts and has no version | Let Renovate bump the package |
-| **Publishing an unproven skill** | Everyone receives it | Keep it in `experimental/` until it proves useful |
-
 ## More information
 
 - [Add an external agent skill](./add-external.md)

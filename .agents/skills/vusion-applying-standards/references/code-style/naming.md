@@ -90,14 +90,6 @@ Prefer named parameters where each step has a distinct meaning.
 
 Renaming fields in **databases** and **public APIs** is expensive. Invest extra time up front; migrations and client breakage are costly.
 
-| Error | Why it’s a problem | Prefer |
-| ----- | ------------------ | ------ |
-| **Franglish or sloppy translation** | Readers guess wrong meaning; mismatches with English docs and APIs | Correct English domain terms |
-| **`kpis`, `KPIsGrid`** | KPI plural is awkward; “grid of KPI” is clearer with singular *KPI* in the compound | `KPIGrid`, `KPIList`, or domain-specific names |
-| **`type Persons` for one person shape** | Name suggests a collection, not a single entity | `Person` for one record type; `PersonList` / `PersonGroup` for collections |
-| **`HtmlView` in strict JS/TS acronym style** | Inconsistent with language conventions; hurts search and reviews | `HTMLView` / `htmlView` per style guide |
-| **Plural module or folder names “because there are many files”** | Suggests runtime multiplicity, not structure | Singular category or domain name unless the name truly denotes a set |
-
 ## More information
 
 ### Why is `_` tolerated as a short argument?

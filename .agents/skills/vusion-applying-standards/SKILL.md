@@ -1,6 +1,6 @@
 ---
 name: vusion-applying-standards
-description: Apply company standards when writing or reviewing code (TypeScript typing, type safety, exhaustiveness, naming), creating git commits, vendoring or auditing an external agent skill, or reviewing a change to skills.json or skills/vendor. Open every matching reference file and follow it; use an explicit repo exception when one is documented.
+description: Apply company standards when writing or reviewing code (TypeScript typing, type safety, exhaustiveness, naming), creating git commits, creating, vendoring or auditing an agent skill, reviewing a change to skills.json or skills/vendor, or registering a supplier, including choosing, renewing or removing a paid tool or SaaS. Open every matching reference file and follow it; use an explicit repo exception when one is documented.
 ---
 
 # Applying standards
@@ -37,13 +37,19 @@ Company standards live as lean documents. They come in two kinds: **principles**
   - Applies: Standard for writing clear, traceable git commits—one purpose per commit, consistent format, no waste.
 - **Pull request** (`references/git/pull-request.md`)
   - Match: `git`, `pull-requests`, `commit-messages`
-  - Applies: Title a pull request like a commit header, because the squash merge turns it into the commit on main.
+  - Applies: Open a pull request: the title becomes the squash commit on main, the description lets someone from another squad understand why the change exists, and the assignee owns the merge.
 - **Workflow (Trunk Based Development)** (`references/git/workflow.md`)
   - Match: `git`, `branching`, `trunk-based-development`, `pull-requests`
   - Applies: Integrate through a short-lived branch off main: one change, same-day merge when possible, review and green CI before landing, trunk stays releasable.
+- **Create a new knowledge document** (`references/knowledge/create-document.md`)
+  - Match: `okf`, `graph`, `schema-org`, `governance`
+  - Applies: Model the bundle as a graph: a concept is a node, its type is its class, a frontmatter key is a property. Name each property after a schema.org term, prefixed x-hivemind-, and register it before use.
 - **Type system discipline** (`references/principles/type-system-discipline.md`)
   - Match: `type-safety`, `type-system`, `branded-types`, `exhaustiveness`, `type-inference`
   - Applies: Treat the type checker as a proof assistant—eliminate impossible states, mismatched primitives, and unhandled variants at compile time.
+- **Register a supplier** (`references/suppliers/supplier-register.md`)
+  - Match: `suppliers`, `billing`, `vendors`
+  - Applies: A supplier is registered when the CTO has approved paying it, and Vusion can pay it by bank transfer or through a marketplace such as Azure.
 - **Exhaustiveness** (`references/typescript/exhaustiveness.md`)
   - Match: `typescript`, `exhaustiveness`, `switch`, `never`, `discriminated-unions`
   - Applies: Make switches on unions exhaustive in TypeScript with a satisfies never guard in the default case.
@@ -56,4 +62,4 @@ Follow an **explicit repo exception** when one is documented (for example a CONT
 
 Skip anything tooling already enforces (formatter, linter, commitlint).
 
-Only `status: stable` pages are built into this skill. `agent_reference` chooses how each stable page becomes reference files (`auto` or `declared`); `none` generates nothing. Draft and deprecated standards are omitted until they become stable and are regenerated.
+Only `status: stable` pages are built into this skill. `x-hivemind-agent-reference` chooses how each stable page becomes reference files (`auto` or `declared`); `none` generates nothing. Draft and deprecated standards are omitted until they become stable and are regenerated.

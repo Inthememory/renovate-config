@@ -51,14 +51,6 @@ main  ●────●────────────●─────�
 
 ## Errors to avoid
 
-| Error | Why it’s a problem | Prefer |
-| ----- | ------------------ | ------ |
-| **Long-lived feature branch (days or weeks)** | Conflicts pile up; review grows unreadable; trunk stays blind | Split the work; merge within a day, two days at most |
-| **GitFlow (`develop` + release trains for daily work)** | Two integration lines; daily work waits for a train | One trunk: branch from `main`, merge to `main` |
-| **Branch kept or reused after merge** | Stale history; next change inherits noise | Delete after merge; open a new branch for the next change |
-| **Pull request left open until the diff rots** | Review cost rises; conflicts return | Merge the same day, or close and re-slice |
-| **Merge that leaves `main` unreleasable** | Trunk is the release line; a broken trunk blocks everyone | Land only when CI is green and the product path stays releasable |
-
 ## More information
 
 ### What about committing straight to trunk?
