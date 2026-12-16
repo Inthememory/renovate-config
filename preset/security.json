@@ -1,22 +1,37 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "osvVulnerabilityAlerts": true,
-  "minimumReleaseAge": "2 days",
+  "minimumReleaseAge": "7 days",
   "vulnerabilityAlerts": {
+    "description": "Renovate applies this block as a forced override after every packageRule, so a packageRule cannot clear its minimumReleaseAge. Every security update waits 7 days here. The rules below lift the wait with internalChecksFilter instead.",
     "schedule": [],
-    "minimumReleaseAge": null
+    "minimumReleaseAge": "7 days",
+    "packageRules": [
+      {
+        "description": "Take a security update before 7 days when the advisory itself rates it critical. The fix is identified, so waiting protects nothing. The pull request body names the advisory (GHSA or CVE) and its severity. An ordinary security update keeps the 7 days.",
+        "matchJsonata": ["$uppercase(vulnerabilitySeverity) = 'CRITICAL'"],
+        "internalChecksFilter": "none",
+        "statusCheckWhen": {
+          "minimumReleaseAge": "never"
+        }
+      },
+      {
+        "description": "Take a security update before 7 days when the package is published by Inthememory or Vusion.",
+        "matchPackageNames": ["/^@inthememory\\//", "/^@vusion\\//"],
+        "internalChecksFilter": "none",
+        "statusCheckWhen": {
+          "minimumReleaseAge": "never"
+        }
+      }
+    ]
   },
   "lockFileMaintenance": {
-    "description": "Skip minimumReleaseAge for lock file maintenance. The branch has no release timestamp because the package manager rewrites the lock file, so with the default timestamp-required behaviour, renovate/stability-days stays pending and automerge never finishes. Version bumps keep the two-day and seven-day gates.",
+    "description": "Skip minimumReleaseAge for lock file maintenance. The branch has no release timestamp because the package manager rewrites the lock file, so with the default timestamp-required behaviour, renovate/stability-days stays pending and automerge never finishes. Version bumps keep the 7-day gate.",
     "minimumReleaseAge": null
   },
   "packageRules": [
     {
-      "matchUpdateTypes": ["major"],
-      "minimumReleaseAge": "7 days"
-    },
-    {
-      "description": "Skip minimumReleaseAge for digest updates. A digest update (for example a pinned GitHub Action or Docker image) has no release timestamp, so with the default timestamp-required behaviour renovate/stability-days stays pending and automerge never finishes. Version bumps keep the two-day and seven-day gates.",
+      "description": "Skip minimumReleaseAge for digest updates. A digest update (for example a pinned GitHub Action or Docker image) has no release timestamp, so with the default timestamp-required behaviour renovate/stability-days stays pending and automerge never finishes. Version bumps keep the 7-day gate.",
       "matchUpdateTypes": ["digest", "pinDigest"],
       "minimumReleaseAge": null
     },
