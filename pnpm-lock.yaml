@@ -468,8 +468,8 @@ packages:
       zod:
         optional: true
 
-  '@containerbase/base@15.1.48':
-    resolution: {integrity: sha512-FGq96NItt0VLS6GK8A4CKs5sp4lJ69M+3w6zroMnhBh1uU6c9inQG7XwNMfyoKqFZzr2emUhxxa/VWB179+wWg==}
+  '@containerbase/base@15.1.51':
+    resolution: {integrity: sha512-/8Qj6YF4qnladpmvi+yAv2S8ccbnNY4H1vuQ3wGmKubY4pde/n+AEqNLqluWjXgtZA9C1NXbcyTHzq5mfG1qJA==}
     engines: {node: '>=24.10.0'}
     peerDependencies:
       zod: ^4.0.0
@@ -5254,7 +5254,7 @@ snapshots:
     optionalDependencies:
       zod: 4.6.7
 
-  '@containerbase/base@15.1.48(zod@4.6.7)':
+  '@containerbase/base@15.1.51(zod@4.6.7)':
     dependencies:
       semver: 7.8.6
     optionalDependencies:
@@ -5906,7 +5906,7 @@ snapshots:
 
   '@renovatebot/osv-offline-db@4.5.13(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
-      '@containerbase/base': 15.1.48(zod@4.6.7)
+      '@containerbase/base': 15.1.51(zod@4.6.7)
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
