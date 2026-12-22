@@ -443,3 +443,44 @@ lefthook-local.yml
 #                             ⬇ Add Project specific rules below ⬇
 #==================================================================================================
 # END MANAGED BLOCK
+
+# skills:start
+/.agents/skills/ask-matt
+/.agents/skills/c4-architecture
+/.agents/skills/code-review
+/.agents/skills/codebase-design
+/.agents/skills/diagnosing-bugs
+/.agents/skills/domain-modeling
+/.agents/skills/frontend-design
+/.agents/skills/git-guardrails-claude-code
+/.agents/skills/grill-me
+/.agents/skills/grill-with-docs
+/.agents/skills/grilling
+/.agents/skills/handoff
+/.agents/skills/implement
+/.agents/skills/implement-spec
+/.agents/skills/improve-codebase-architecture
+/.agents/skills/okf-consume
+/.agents/skills/okf-generate
+/.agents/skills/ponytail
+/.agents/skills/prototype
+/.agents/skills/research
+/.agents/skills/retro
+/.agents/skills/setup-matt-pocock-skills
+/.agents/skills/skill-creator
+/.agents/skills/tdd
+/.agents/skills/teach
+/.agents/skills/to-questionnaire
+/.agents/skills/to-spec
+/.agents/skills/to-tickets
+/.agents/skills/triage
+/.agents/skills/vusion-applying-standards
+/.agents/skills/vusion-using-knowledge
+/.agents/skills/vusion-using-tech-radar
+/.agents/skills/vusion-writing-pull-requests
+/.agents/skills/w5s-using-git-worktrees
+/.agents/skills/wait-what
+/.agents/skills/wayfinder
+/.agents/skills/wizard
+/.agents/skills/writing-for-agents
+# skills:end
