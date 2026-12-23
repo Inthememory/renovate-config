@@ -220,8 +220,8 @@ importers:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       renovate:
-        specifier: 45.35.4
-        version: 45.35.4(supports-color@7.2.0)(typanion@3.14.0)
+        specifier: 45.38.0
+        version: 45.38.0(supports-color@7.2.0)(typanion@3.14.0)
       skills:
         specifier: 1.11.0
         version: 1.11.0
@@ -459,8 +459,8 @@ packages:
     resolution: {integrity: sha512-3tg5Ea8vNvA1a1oBoyTcRXNJwVWZec9LBxud8XYmljNeYtya2ZToaGUyFlAfctiHIHDmf1Ijq5F8zXmnEY9r2w==}
     engines: {node: '>=22.12.0'}
 
-  '@containerbase/base@15.1.34':
-    resolution: {integrity: sha512-Pe6diM6ecvutoci1qJ0Eaj/vADUPwh44cfxAyNJMcdaitvS+69Y8DwvyK6o6lspXP28nPJY+TAnUZgsnAbqa4Q==}
+  '@containerbase/base@15.1.36':
+    resolution: {integrity: sha512-wf62PKuLR7oK2Z+2paYle/vHVzcPDQlauUg2Jll9QU4zskVf+sE3llbUx3qQbyE8YJWYoosFafqUSok4vQiZ+g==}
     engines: {node: '>=24.10.0'}
     peerDependencies:
       zod: ^4.0.0
@@ -1039,8 +1039,8 @@ packages:
       '@opentelemetry/api':
         optional: true
 
-  '@renovatebot/base-image@14.12.3':
-    resolution: {integrity: sha512-RmLiMjGH6QfIhSbjiJGfjIcPZme0DUEIwnGVJc/hwjwNlQLGYv5O8tZ6CxpXkIdqxc1K8mxfp7NilEvYBXxBag==}
+  '@renovatebot/base-image@14.13.4':
+    resolution: {integrity: sha512-DdI0fB+ue+Phn/EQYljj5sFFwuAko0bBs2jIVz9FTZDOz3ChycXRdJaAVFEKDmW8qRmn6TD7MltlHHlasZu6+Q==}
     engines: {node: '>=24.10.0'}
     peerDependencies:
       zod: ^4.0.0
@@ -1956,8 +1956,8 @@ packages:
     resolution: {integrity: sha512-M22AqGQpnUb35pzV2lu0VNH4M0DzUrcqzkI71K8u6OtbVmkIWH4Jkb+2jwqi1kAooaNezm5AbErJizspj6k4qw==}
     engines: {node: '>=18.0'}
 
-  cronstrue@3.65.0:
-    resolution: {integrity: sha512-dp5Fcq0W+7FON/vSSHKwHPmoRQoU50P5OxkoXfXjcBtFP9fdKsOY91RBY1qkoS9BEfcOpcm5W48fUGcUjCVvcQ==}
+  cronstrue@3.66.0:
+    resolution: {integrity: sha512-p/Vtxv04dpdayMBRhsUy8cMI5dQrDvqlRDybH8UQYORQl5Oi4nKrH1WNmLDlREEdo1FOcHBooZRmdi560G8afA==}
     hasBin: true
 
   cross-spawn@7.1.2:
@@ -2753,8 +2753,8 @@ packages:
   globrex@0.1.2:
     resolution: {integrity: sha512-uHJgbwAMwNFf5mLst7IWLNg14x1CkeqglJb/K3doi4dw6q2IvAAmM/Y81kevy83wP+Sst+nutFTYOGg3d1lsxg==}
 
-  google-auth-library@11.3.4:
-    resolution: {integrity: sha512-RaYCDoeYIIFTRgH8hesSxqLrmtC2l+DB3cSCS/SN1TPGjI2VpPdJmF3bfRLUn8VvP/4I2Af9fsktw2f9SvVSVg==}
+  google-auth-library@11.4.0:
+    resolution: {integrity: sha512-srwp45k3yG3hyZhE/RphOhRyFO5bEW7uSKtDfJ8qBL76bgP7gRO16rFbXAF1yzltPPaPLzSG+irOCrtnMONiQg==}
     engines: {node: '>=22'}
 
   google-logging-utils@1.1.3:
@@ -4070,8 +4070,8 @@ packages:
   remark@15.0.1:
     resolution: {integrity: sha512-Eht5w30ruCXgFmxVUSlNWQ9iiimq07URKeFS3hNc8cUWy1llX4KDWfyEDZRycMc+znsN9Ux5/tJ/BFdgdOwA3A==}
 
-  renovate@45.35.4:
-    resolution: {integrity: sha512-YlYGLZbdsR1qiDq62tr24vCn59zW4gMJZZbUEEFGttYP9b+3WbosChvunRKt5XJwGCCbkCz65xDe1tAEeJD2QA==}
+  renovate@45.38.0:
+    resolution: {integrity: sha512-tvrOTjJcHW7S0sQRov7hRaytrF+j9l0c0UBf4pFpfxysi+BAAmMGlW1VmFQddNuJ2s6/fBjMao/UuAD9u3YaNA==}
     engines: {node: ^24.22.3 || ^26.13.1, pnpm: ^11.0.0}
     hasBin: true
 
@@ -5248,7 +5248,7 @@ snapshots:
       conventional-commits-parser: 7.1.6
       picocolors: 1.1.1
 
-  '@containerbase/base@15.1.34(zod@4.6.7)':
+  '@containerbase/base@15.1.36(zod@4.6.7)':
     dependencies:
       semver: 7.8.6
     optionalDependencies:
@@ -5884,9 +5884,9 @@ snapshots:
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
 
-  '@renovatebot/base-image@14.12.3(zod@4.6.7)':
+  '@renovatebot/base-image@14.13.4(zod@4.6.7)':
     dependencies:
-      '@containerbase/base': 15.1.34(zod@4.6.7)
+      '@containerbase/base': 15.1.36(zod@4.6.7)
     optionalDependencies:
       zod: 4.6.7
 
@@ -6846,7 +6846,7 @@ snapshots:
 
   croner@11.1.0: {}
 
-  cronstrue@3.65.0: {}
+  cronstrue@3.66.0: {}
 
   cross-spawn@7.1.2:
     dependencies:
@@ -7917,7 +7917,7 @@ snapshots:
 
   globrex@0.1.2: {}
 
-  google-auth-library@11.3.4(supports-color@7.2.0):
+  google-auth-library@11.4.0(supports-color@7.2.0):
     dependencies:
       base64-js: 1.5.1
       ecdsa-sig-formatter: 1.0.11
@@ -9444,7 +9444,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  renovate@45.35.4(supports-color@7.2.0)(typanion@3.14.0):
+  renovate@45.38.0(supports-color@7.2.0)(typanion@3.14.0):
     dependencies:
       '@aws-sdk/client-codecommit': 3.1176.0
       '@aws-sdk/client-ec2': 3.1176.0
@@ -9477,7 +9477,7 @@ snapshots:
       '@pnpm/parse-overrides': 1001.0.4
       '@qnighy/marshal': 0.1.3
       '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
-      '@renovatebot/base-image': 14.12.3(zod@4.6.7)
+      '@renovatebot/base-image': 14.13.4(zod@4.6.7)
       '@renovatebot/detect-tools': 5.0.0
       '@renovatebot/good-enough-parser': 4.0.3
       '@renovatebot/osv-offline': 4.5.13(supports-color@7.2.0)(zod@4.6.7)
@@ -9500,7 +9500,7 @@ snapshots:
       commander: 15.1.0
       common-tags: 1.8.2
       croner: 11.1.0
-      cronstrue: 3.65.0
+      cronstrue: 3.66.0
       deepmerge: 4.3.1
       dequal: 2.0.3
       detect-indent: 7.0.2
@@ -9518,7 +9518,7 @@ snapshots:
       github-url-from-git: 1.5.0
       glob: 14.0.8
       global-agent: 3.0.0
-      google-auth-library: 11.3.4(supports-color@7.2.0)
+      google-auth-library: 11.4.0(supports-color@7.2.0)
       got: 16.2.0
       graph-data-structure: 4.5.0
       handlebars: 4.7.10
