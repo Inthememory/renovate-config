@@ -220,8 +220,8 @@ importers:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       renovate:
-        specifier: 45.39.1
-        version: 45.39.1(supports-color@7.2.0)(typanion@3.14.0)
+        specifier: 45.39.3
+        version: 45.39.3(supports-color@7.2.0)(typanion@3.14.0)
       skills:
         specifier: 1.11.0
         version: 1.11.0
@@ -1956,8 +1956,8 @@ packages:
     resolution: {integrity: sha512-M22AqGQpnUb35pzV2lu0VNH4M0DzUrcqzkI71K8u6OtbVmkIWH4Jkb+2jwqi1kAooaNezm5AbErJizspj6k4qw==}
     engines: {node: '>=18.0'}
 
-  cronstrue@3.66.0:
-    resolution: {integrity: sha512-p/Vtxv04dpdayMBRhsUy8cMI5dQrDvqlRDybH8UQYORQl5Oi4nKrH1WNmLDlREEdo1FOcHBooZRmdi560G8afA==}
+  cronstrue@3.67.0:
+    resolution: {integrity: sha512-CiIfTGC0/MZTw8HRg7sKcsCcm8ao06Q3sAWJv+gPDygS2QTFpU5GQytm+mEzLNENuq686yOhi1IP1uaH275LpQ==}
     hasBin: true
 
   cross-spawn@7.1.2:
@@ -4070,8 +4070,8 @@ packages:
   remark@15.0.1:
     resolution: {integrity: sha512-Eht5w30ruCXgFmxVUSlNWQ9iiimq07URKeFS3hNc8cUWy1llX4KDWfyEDZRycMc+znsN9Ux5/tJ/BFdgdOwA3A==}
 
-  renovate@45.39.1:
-    resolution: {integrity: sha512-hcONvHbBoscZp9jTMMoEmL1q56HfpFOgIYpDiOMcTQDEyi3P9FRTDPS5M1ZinOOhSuLyKAkHUKp+pHCTVXOfFQ==}
+  renovate@45.39.3:
+    resolution: {integrity: sha512-Sf3KseKQQPIEIL2Kbs6b9Kk3NNMT5bF59D2DfvF90zoNmKgPYDH+nrVZBz8P5nQeeWiimo/0MxZpH5Af1fHtJg==}
     engines: {node: ^24.22.3 || ^26.13.1, pnpm: ^11.0.0}
     hasBin: true
 
@@ -4395,6 +4395,10 @@ packages:
 
   tar@8.1.5:
     resolution: {integrity: sha512-59kJNNa8gqGzB/R+qFijxZx6HY0ItDoEutkEG9BY00b4vbJ9F3QdP4jLg9LkP6sG0fPSBL9wVSCrEhFRHEbjaA==}
+    engines: {node: '>=22'}
+
+  tar@8.1.7:
+    resolution: {integrity: sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==}
     engines: {node: '>=22'}
 
   tinybench@6.2.5:
@@ -6846,7 +6850,7 @@ snapshots:
 
   croner@11.1.0: {}
 
-  cronstrue@3.66.0: {}
+  cronstrue@3.67.0: {}
 
   cross-spawn@7.1.2:
     dependencies:
@@ -9016,7 +9020,7 @@ snapshots:
       nopt: 10.0.1
       proc-log: 7.0.0
       semver: 7.8.6
-      tar: 8.1.5
+      tar: 8.1.7
       tinyglobby: 0.2.17
       undici: 8.14.1
       which: 7.0.0
@@ -9444,7 +9448,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  renovate@45.39.1(supports-color@7.2.0)(typanion@3.14.0):
+  renovate@45.39.3(supports-color@7.2.0)(typanion@3.14.0):
     dependencies:
       '@aws-sdk/client-codecommit': 3.1176.0
       '@aws-sdk/client-ec2': 3.1176.0
@@ -9500,7 +9504,7 @@ snapshots:
       commander: 15.1.0
       common-tags: 1.8.2
       croner: 11.1.0
-      cronstrue: 3.66.0
+      cronstrue: 3.67.0
       deepmerge: 4.3.1
       dequal: 2.0.3
       detect-indent: 7.0.2
@@ -9559,7 +9563,7 @@ snapshots:
       slugify: 1.6.9
       source-map-support: 0.5.21
       strip-json-comments: 5.1.0
-      tar: 8.1.5
+      tar: 8.1.7
       toml-eslint-parser: 1.0.3
       upath: 3.0.8
       url-join: 6.0.0
@@ -9936,6 +9940,8 @@ snapshots:
       yallist: 5.0.0
 
   tar@8.1.5: {}
+
+  tar@8.1.7: {}
 
   tinybench@6.2.5: {}
 
