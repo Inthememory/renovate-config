@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Flux: update HelmChart and OCIRepository to the latest version released more than 7 days ago, one pull request per resource. The repository sets flux.managerFilePatterns; this preset does not, because that array is concatenated and a repository cannot replace it.",
+  "packageRules": [
+    {
+      "description": "Flux Helm charts and OCI repositories: one pull request per resource. Major, minor and patch bumps share a single branch.",
+      "matchManagers": ["flux"],
+      "matchDatasources": ["helm", "docker"],
+      "separateMajorMinor": false,
+      "separateMinorPatch": false,
+      "separateMultipleMajor": false
+    },
+    {
+      "description": "Flux Helm charts and OCI repositories: wait 7 days after release, whatever the version bump. Extend this preset after default so it overrides the 2-day and 7-day cooldowns from the security preset.",
+      "matchManagers": ["flux"],
+      "matchDatasources": ["helm", "docker"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Flux OCI repositories: ignore a new digest on the same tag. Republishing a tag is unreviewed content, so the pinned digest stays until the tag itself changes. The tag bump still rewrites ref.digest in that same pull request.",
+      "matchManagers": ["flux"],
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false
+    }
+  ]
+}

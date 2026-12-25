@@ -25,6 +25,7 @@
 - 🔗 Git submodules skip the release-age wait (commit pointers are not published releases; delay would stall updates forever on a busy source branch)
 - 🔒 Lock file maintenance skips the release-age wait (those branches have no release timestamp, so the stability check stays pending and automerge never finishes)
 - 📌 Digest updates (pinned GitHub Actions, Docker images) skip the release-age wait (a digest has no release timestamp, so the stability check stays pending and automerge never finishes)
+- ⎈ Flux (opt-in `preset/flux`): HelmChart and OCIRepository only move to a version released more than 7 days ago, with one PR per resource. The repository adds `flux.managerFilePatterns` for its own path (see [ADR 0006](docs/adr/0006-flux-helm-oci-release-age.md))
 - 🚄 Focus on productivity
   - The configuration should not overburden the team by creating a great amount of PR, it should be a safe way to automate and save time
 - ✓ Main Supported Technologies
