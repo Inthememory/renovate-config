@@ -49,7 +49,7 @@
     "@inthememory/vitest-config": "4.1.5",
     "eslint": "10.17.0",
     "renovate": "45.44.5",
-    "skills": "1.11.0",
+    "skills": "1.12.1",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
